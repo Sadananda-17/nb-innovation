@@ -1,0 +1,246 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  fullName      String
+  username      String         @unique
+  email         String         @unique
+  mobile        String
+  passwordHash  String
+  role          String         @default("CLIENT") // CLIENT, STAFF, ADMIN
+  emailVerified Boolean        @default(false)
+  resetToken    String?
+  resetExpires  DateTime?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  enquiries     Enquiry[]
+  projects      Project[]
+  notifications Notification[]
+
+  @@index([email])
+  @@index([role])
+}
+
+model Service {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  title      String
+  shortDesc  String
+  fullDesc   String
+  importance String
+  whoNeeds   String
+  stagesJson String   // JSON array of strings
+  icon       String   @default("FlaskConical")
+  order      Int      @default(0)
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([slug])
+  @@index([published])
+}
+
+model ProductCategory {
+  id                  String    @id @default(cuid())
+  slug                String    @unique
+  name                String
+  description         String
+  imageUrl            String
+  examplesJson        String    // JSON array of strings
+  possibilities       String
+  relatedServicesJson String    // JSON array of slugs
+  order               Int       @default(0)
+  published           Boolean   @default(true)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  products            Product[]
+
+  @@index([slug])
+  @@index([published])
+}
+
+model Product {
+  id          String          @id @default(cuid())
+  categoryId  String
+  category    ProductCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name        String
+  description String
+  imageUrl    String
+  published   Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+
+  @@index([categoryId])
+}
+
+model Machinery {
+  id                  String   @id @default(cuid())
+  slug                String   @unique
+  name                String
+  purpose             String
+  workingPrinciple    String
+  application         String
+  supportedCategories String
+  technicalSpecs      String   @default("Specifications verified upon consultation")
+  imageUrl            String
+  order               Int      @default(0)
+  published           Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([slug])
+  @@index([published])
+}
+
+model TestingEquipment {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  category    String
+  purpose     String
+  description String
+  imageUrl    String
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published])
+}
+
+model PortfolioProject {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  title          String
+  category       String
+  clientType     String
+  isIllustrative Boolean  @default(true)
+  description    String
+  stagesJson     String   // JSON array of strings
+  imageUrl       String
+  order          Int      @default(0)
+  published      Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([published])
+}
+
+model GalleryItem {
+  id        String   @id @default(cuid())
+  title     String
+  category  String   // Lab, Machinery, Testing, Products, FSSAI
+  imageUrl  String
+  caption   String
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@index([category])
+  @@index([published])
+}
+
+model Enquiry {
+  id                 String   @id @default(cuid())
+  userId             String?
+  user               User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name               String
+  email              String
+  mobile             String
+  brandName          String   @default("")
+  businessType       String   @default("Startup / Entrepreneur")
+  serviceSlug        String   @default("")
+  categorySlug       String   @default("")
+  description        String
+  requirements       String   @default("")
+  consultationMethod String   @default("Video Call")
+  status             String   @default("Enquiry Received")
+  assignedTo         String   @default("")
+  internalNotes      String   @default("")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  project            Project?
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([userId])
+}
+
+model Project {
+  id                 String          @id @default(cuid())
+  enquiryId          String?         @unique
+  enquiry            Enquiry?        @relation(fields: [enquiryId], references: [id], onDelete: SetNull)
+  clientId           String
+  client             User            @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  title              String
+  serviceSlug        String          @default("")
+  categorySlug       String          @default("")
+  status             String          @default("Enquiry Received")
+  startDate          DateTime?
+  expectedFinishDate DateTime?
+  progressPercent    Int             @default(10)
+  assignedStaff      String          @default("Nandan Bandal")
+  summary            String          @default("")
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+  updates            ProjectUpdate[]
+
+  @@index([clientId])
+  @@index([status])
+}
+
+model ProjectUpdate {
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  status      String
+  note        String
+  documentUrl String?
+  createdBy   String   @default("NB INNOVATION Team")
+  createdAt   DateTime @default(now())
+
+  @@index([projectId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model ChatSession {
+  id        String        @id @default(cuid())
+  visitorId String
+  language  String        @default("en")
+  createdAt DateTime      @default(now())
+  messages  ChatMessage[]
+}
+
+model ChatMessage {
+  id        String      @id @default(cuid())
+  sessionId String
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  role      String      // user, assistant
+  content   String
+  createdAt DateTime    @default(now())
+
+  @@index([sessionId])
+}
+
+model SiteContent {
+  key       String   @id
+  valueJson String
+  updatedAt DateTime @updatedAt
+}

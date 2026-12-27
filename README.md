@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NB INNOVATION — Full-Stack Food Technology & Brand Studio Platform
 
-## Getting Started
+> **Where Food Ideas Become Future Brands.**
 
-First, run the development server:
+## Overview
+A production-ready, full-stack Next.js (App Router) + TypeScript + Prisma + Three.js + GSAP web platform for **NB INNOVATION**, founded by **Nandan Bandal**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Key Features Implemented
+- **Brand Identity & Design System**: Custom `NB` monogram (`BrandLogo`), animated preloader, dark obsidian + warm ivory + botanical emerald palette, and responsive mobile-first layouts.
+- **Public Experience**:
+  - **Homepage** (`/`): Cinematic hero, Vision & Mission, 15 Services overview, 10 Food Product Categories, interactive 11-Stage Idea-to-Market Journey, **GSAP Scroll-Animated FSSAI Compliance Section**, **13 Testing Equipment Instruments**, **Interactive Three.js 3D Packaging Showcase**, **12 Food Processing Machines**, **Founder Section (Nandan Bandal)**, **Uniform `4:3` Filterable Gallery**, and Consultation CTA.
+  - **Dedicated Pages**: `/about`, `/services`, `/services/[slug]`, `/categories`, `/categories/[slug]`, `/journey`, `/fssai`, `/testing-equipment`, `/machinery`, `/machinery/[slug]`, `/portfolio`, `/gallery`, `/contact`, and `/legal/*`.
+- **Client Account System** (`/register`, `/login`, `/forgot-password`, `/dashboard`):
+  - `bcryptjs` password hashing, HTTP-only signed JWT cookies, project stage tracker (9 stages), milestone updates, submitted enquiries, and notifications.
+- **Admin Business Management Suite** (`/admin`):
+  - Role-based access control (`ADMIN` / `STAFF`), live KPIs, enquiry filtering & status updates, project conversion & milestone updates, full Content CMS (Services, Categories, Machinery, Testing Equipment, Portfolio, Gallery), and **real `.xlsx` Excel Export** (`/api/admin/export`).
+- **AI Food-Tech Chatbot & Voice Assistant**:
+  - Floating assistant (`/api/chat`) supporting `GEMINI_API_KEY` or `OPENAI_API_KEY` (with a grounded Food-Tech fallback engine if no key is set) + optional Web Speech API voice input/output.
+- **Multilingual Experience**:
+  - Live language switcher across **English (`en`)**, **Hindi (`hi`)**, and **Kannada (`kn`)**.
+- **Global Search** (`Cmd/Ctrl + K` via `/api/search`) & SEO (`sitemap.ts`, `robots.ts`).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quick Start (Local Development)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+2. **Configure environment variables**:
+   Copy `.env.example` to `.env` and set `JWT_SECRET` (and optional `GEMINI_API_KEY` / `OPENAI_API_KEY`).
+3. **Push database schema & seed initial data**:
+   ```bash
+   npx prisma db push
+   npx prisma generate
+   npx tsx prisma/seed.ts
+   ```
+4. **Run development or production server**:
+   ```bash
+   npm run dev
+   # or for production:
+   npm run build
+   npm run start
+   ```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Seeded Accounts (Change Passwords Immediately in Production)
+- **Admin Account**: `nandanbandal123@gmail.com` (username: `nandan`) / `NBAdmin@2026!`
+- **Demo Client Account**: `demo.client@nbinnovation.com` (username: `aaravfoods`) / `Client@2026!`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Switching to PostgreSQL for Production Deployment
+1. Update `prisma/schema.prisma`: change `provider = "sqlite"` to `provider = "postgresql"`.
+2. Set `DATABASE_URL="postgresql://user:password@host:5432/nbinnovation?schema=public"` in your hosting environment.
+3. Set `NEXT_PUBLIC_SITE_URL="https://yourdomain.com"` so session cookies use `secure: true` over HTTPS.
+4. Run `npx prisma migrate deploy && npx tsx prisma/seed.ts`.
