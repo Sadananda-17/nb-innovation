@@ -6,7 +6,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowRight,
-  ArrowLeft,
   FlaskConical,
   Microscope,
   Cog,
@@ -125,7 +124,6 @@ export function HomeClient({
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>(
     categories[0]?.id || ""
   );
-  const [reviewOffset, setReviewOffset] = useState(0);
 
   const activeCategory = categories.find((c) => c.id === selectedCategoryId);
 
@@ -176,16 +174,12 @@ export function HomeClient({
     return () => ctx.revert();
   }, []);
 
-  const visibleCards = [
-    EXPERIENCE_CARDS[reviewOffset % EXPERIENCE_CARDS.length],
-    EXPERIENCE_CARDS[(reviewOffset + 1) % EXPERIENCE_CARDS.length],
-    EXPERIENCE_CARDS[(reviewOffset + 2) % EXPERIENCE_CARDS.length],
-  ];
+  const marqueeLoop = [...EXPERIENCE_CARDS, ...EXPERIENCE_CARDS];
 
   return (
     <div ref={rootRef} className="overflow-hidden bg-white text-zinc-900">
       {/* 1. FULL-BLEED CINEMATIC VIDEO HERO */}
-      <section className="relative min-h-[88vh] flex items-center bg-[#090B0D] text-white overflow-hidden">
+      <section className="relative min-h-[86vh] flex items-center bg-zinc-950 text-white overflow-hidden">
         <video
           autoPlay
           muted
@@ -200,7 +194,7 @@ export function HomeClient({
         <div className="absolute inset-0 bg-gradient-to-r from-[#090B0D]/85 via-[#090B0D]/50 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#090B0D]/80 via-transparent to-[#090B0D]/30" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 relative z-10 w-full">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-24 relative z-10 w-full">
           <div className="max-w-3xl space-y-6">
             <span className="hero-stagger inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-400/50 bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-[0.2em] backdrop-blur-sm">
               <Sparkles className="w-4 h-4" />
@@ -256,8 +250,8 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 2. KINETIC SCROLLING WORD MARQUEE (High Contrast on White) */}
-      <section className="marquee-section py-8 bg-white border-b border-zinc-200 overflow-hidden select-none">
+      {/* 2. KINETIC SCROLLING WORD MARQUEE */}
+      <section className="marquee-section py-7 bg-white border-b border-zinc-200 overflow-hidden select-none">
         <div className="marquee-track-left whitespace-nowrap flex items-center gap-10 text-3xl sm:text-5xl font-extrabold uppercase tracking-wider text-zinc-900">
           <span>FOOD SCIENCE</span>
           <span className="text-emerald-600">&bull;</span>
@@ -271,7 +265,7 @@ export function HomeClient({
           <span className="text-emerald-600">&bull;</span>
           <span className="text-zinc-400">MARKET LAUNCH</span>
         </div>
-        <div className="marquee-track-right -translate-x-24 whitespace-nowrap flex items-center gap-8 text-lg sm:text-2xl font-bold uppercase tracking-widest text-emerald-700 mt-3">
+        <div className="marquee-track-right -translate-x-24 whitespace-nowrap flex items-center gap-8 text-lg sm:text-2xl font-bold uppercase tracking-widest text-emerald-700 mt-2">
           <span>WHERE FOOD IDEAS BECOME FUTURE BRANDS</span>
           <span>&bull;</span>
           <span>NB INNOVATION</span>
@@ -282,8 +276,8 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 3. VISION & MISSION EDITORIAL BAND (White + Warm Ivory) */}
-      <section className="vision-section py-20 sm:py-24 bg-[#F7F6F2] text-zinc-900 border-b border-zinc-200">
+      {/* 3. VISION & MISSION EDITORIAL BAND */}
+      <section className="vision-section py-16 sm:py-20 bg-[#FAF8F4] text-zinc-900 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 space-y-4">
             <span className="vision-reveal inline-block text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
@@ -325,20 +319,17 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 4. COMPLETE 15 SERVICES SHOWCASE (Crisp White Background, Large Text) */}
-      <section className="services-section py-20 sm:py-24 bg-white text-zinc-900 border-b border-zinc-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-3">
+      {/* 4. COMPACT 15 SERVICES DIRECTORY (Clean, Compact, No Long Paragraphs) */}
+      <section className="py-16 sm:py-20 bg-white text-zinc-900 border-b border-zinc-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2">
               <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
-                15 Specialized Capabilities
+                15 Specialized Services
               </span>
-              <h2 className="text-3xl sm:text-5xl font-extrabold text-zinc-950">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-950">
                 {t.sections.servicesTitle}
               </h2>
-              <p className="text-base sm:text-lg text-zinc-700">
-                {t.sections.servicesSubtitle}
-              </p>
             </div>
             <Link
               href="/services"
@@ -349,7 +340,7 @@ export function HomeClient({
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {services.map((s, idx) => {
               const tr =
                 locale !== "en" ? SERVICE_TRANSLATIONS[s.slug]?.[locale] : null;
@@ -357,23 +348,17 @@ export function HomeClient({
                 <Link
                   key={s.id}
                   href={`/services/${s.slug}`}
-                  className="group p-6 rounded-2xl border border-zinc-200 bg-[#FAF9F6] hover:border-emerald-500 hover:shadow-lg transition-all flex flex-col justify-between"
+                  className="group px-5 py-4 rounded-xl border border-zinc-200 bg-[#FAF8F4] hover:border-emerald-600 hover:bg-emerald-50/50 transition-all flex items-center justify-between gap-3"
                 >
-                  <div>
-                    <span className="text-xs font-mono font-bold text-emerald-700">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="text-xs font-mono font-bold text-emerald-700 shrink-0">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="text-lg sm:text-xl font-bold text-zinc-950 mt-2 group-hover:text-emerald-700 transition-colors">
+                    <span className="text-sm sm:text-base font-bold text-zinc-900 group-hover:text-emerald-800 truncate">
                       {tr?.title || s.title}
-                    </h3>
-                    <p className="text-sm sm:text-base text-zinc-700 mt-2 leading-relaxed">
-                      {tr?.shortDesc || s.shortDesc}
-                    </p>
+                    </span>
                   </div>
-                  <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700">
-                    <span>{t.sections.servicesExplore}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </div>
+                  <ArrowRight className="w-4 h-4 text-emerald-700 shrink-0 transition-transform group-hover:translate-x-1" />
                 </Link>
               );
             })}
@@ -381,18 +366,18 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 5. INTERACTIVE 10 FOOD PRODUCT CATEGORIES (White Surface) */}
-      <section className="py-20 sm:py-24 bg-[#F7F6F2] text-zinc-900 border-b border-zinc-200">
+      {/* 5. INTERACTIVE 10 FOOD PRODUCT CATEGORIES */}
+      <section className="py-16 sm:py-20 bg-[#FAF8F4] text-zinc-900 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-3">
+            <div className="max-w-2xl space-y-2">
               <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
                 {t.sections.categoriesHint}
               </span>
-              <h2 className="text-3xl sm:text-5xl font-extrabold text-zinc-950">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-950">
                 {t.sections.categoriesTitle}
               </h2>
-              <p className="text-base sm:text-lg text-zinc-700">
+              <p className="text-base text-zinc-700">
                 {t.sections.categoriesSubtitle}
               </p>
             </div>
@@ -485,7 +470,7 @@ export function HomeClient({
                 {activeCategory.products.map((prod) => (
                   <div
                     key={prod.id}
-                    className="rounded-2xl border border-zinc-200 bg-[#FAF9F6] overflow-hidden"
+                    className="rounded-2xl border border-zinc-200 bg-[#FAF8F4] overflow-hidden"
                   >
                     <div className="aspect-[4/3] w-full overflow-hidden bg-zinc-100">
                       <img
@@ -508,17 +493,17 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 6. INTERACTIVE 11-STAGE IDEA-TO-MARKET JOURNEY (Dark Contrast Band) */}
-      <section className="py-20 sm:py-24 bg-[#090B0D] text-white">
+      {/* 6. INTERACTIVE 11-STAGE IDEA-TO-MARKET JOURNEY (Clean White) */}
+      <section className="py-16 sm:py-20 bg-white text-zinc-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-          <div className="max-w-2xl space-y-3">
-            <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-400">
+          <div className="max-w-2xl space-y-2">
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
               End-to-End Roadmap
             </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-950">
               {t.sections.journeyTitle}
             </h2>
-            <p className="text-base sm:text-lg text-zinc-300">
+            <p className="text-base text-zinc-700">
               {t.sections.journeySubtitle}
             </p>
           </div>
@@ -529,19 +514,19 @@ export function HomeClient({
       {/* 7. ANIMATED FSSAI COMPLIANCE & TRUST SHOWCASE */}
       <FssaiAnimatedSection />
 
-      {/* 8. TESTING EQUIPMENT & QUALITY ASSURANCE (Clean White Background) */}
-      <section className="py-20 sm:py-24 bg-white text-zinc-900 border-b border-zinc-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+      {/* 8. TESTING EQUIPMENT & QUALITY ASSURANCE */}
+      <section className="py-16 sm:py-20 bg-white text-zinc-900 border-b border-zinc-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-3">
+            <div className="max-w-2xl space-y-2">
               <span className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
                 <Microscope className="w-4 h-4" />
                 <span>Scientific Quality Verification</span>
               </span>
-              <h2 className="text-3xl sm:text-5xl font-extrabold text-zinc-950">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-950">
                 {t.sections.testingTitle}
               </h2>
-              <p className="text-base sm:text-lg text-zinc-700">
+              <p className="text-base text-zinc-700">
                 {t.sections.testingSubtitle}
               </p>
             </div>
@@ -558,7 +543,7 @@ export function HomeClient({
             {testingEquipment.map((eq) => (
               <div
                 key={eq.id}
-                className="rounded-2xl border border-zinc-200 bg-[#FAF9F6] overflow-hidden hover:border-emerald-500 transition-colors"
+                className="rounded-2xl border border-zinc-200 bg-[#FAF8F4] overflow-hidden hover:border-emerald-500 transition-colors"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden bg-white">
                   <img
@@ -584,27 +569,27 @@ export function HomeClient({
       </section>
 
       {/* 9. REAL-IMAGE 3D PACKAGING STUDIO & 3D FLIPPING MACHINERY */}
-      <section className="py-20 sm:py-24 bg-[#090B0D] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+      <section className="py-16 sm:py-20 bg-[#FAF8F4] text-zinc-900 border-b border-zinc-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-14">
           <Packaging3DShowcase />
 
-          <div className="space-y-10">
+          <div className="space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div className="max-w-2xl space-y-3">
-                <span className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-emerald-400">
+              <div className="max-w-2xl space-y-2">
+                <span className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
                   <Cog className="w-4 h-4" />
                   <span>{t.sections.machineryFlipHint}</span>
                 </span>
-                <h2 className="text-3xl sm:text-5xl font-extrabold text-white">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-950">
                   {t.sections.machineryTitle}
                 </h2>
-                <p className="text-base sm:text-lg text-zinc-300">
+                <p className="text-base text-zinc-700">
                   {t.sections.machinerySubtitle}
                 </p>
               </div>
               <Link
                 href="/machinery"
-                className="inline-flex items-center gap-2 text-sm font-bold text-emerald-400 hover:text-emerald-300 shrink-0"
+                className="inline-flex items-center gap-2 text-sm font-bold text-emerald-700 hover:text-emerald-600 shrink-0"
               >
                 <span>View All 12 Machines</span>
                 <ArrowRight className="w-4 h-4" />
@@ -616,60 +601,60 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 10. MEET OUR FOUNDER — NANDAN BANDAL */}
+      {/* 10. MEET OUR FOUNDER — NANDAN (Clean Card, No Photo, No Surname) */}
       <FounderSection />
 
-      {/* 11. CLIENT COLLABORATION & FEEDBACK HIGHLIGHTS CAROUSEL (White Background, Foodsure-Inspired Card Style) */}
-      <section className="py-20 sm:py-24 bg-white text-zinc-900 border-b border-zinc-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
-                100+ Clients &amp; Startup Collaborations
-              </span>
-              <h2 className="text-3xl sm:text-5xl font-extrabold text-zinc-950">
-                How Founders Partner With NB INNOVATION
-              </h2>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() =>
-                  setReviewOffset(
-                    (o) => (o - 1 + EXPERIENCE_CARDS.length) % EXPERIENCE_CARDS.length
-                  )
-                }
-                className="p-3 rounded-full bg-zinc-900 hover:bg-emerald-600 text-white transition-colors"
-                aria-label="Previous highlight"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() =>
-                  setReviewOffset((o) => (o + 1) % EXPERIENCE_CARDS.length)
-                }
-                className="p-3 rounded-full bg-zinc-900 hover:bg-emerald-600 text-white transition-colors"
-                aria-label="Next highlight"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+      {/* 11. CONTINUOUS CSS "GOING & COMING" REVIEWS / HIGHLIGHTS MARQUEE */}
+      <section className="py-16 sm:py-20 bg-white text-zinc-900 border-b border-zinc-200 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-10 space-y-2">
+          <span className="text-sm font-bold uppercase tracking-[0.2em] text-amber-600">
+            Client Trust &amp; Collaboration Highlights
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-950">
+            What Founders Value About NB INNOVATION
+          </h2>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {visibleCards.map((card) => (
+        {/* Row 1: Moving Left */}
+        <div className="overflow-hidden py-2">
+          <div className="animate-marquee-left gap-6 px-3">
+            {marqueeLoop.map((card, i) => (
               <div
-                key={card.tag}
-                className="p-8 rounded-3xl bg-[#FAF8F4] border border-zinc-200 shadow-sm flex flex-col justify-between space-y-6"
+                key={`r1-${i}`}
+                className="w-[340px] sm:w-[400px] shrink-0 p-7 rounded-3xl bg-[#FAF8F4] border border-zinc-200 shadow-sm flex flex-col justify-between space-y-5"
               >
-                <div className="space-y-4">
-                  <Quote className="w-8 h-8 text-emerald-600" />
-                  <p className="text-base text-zinc-800 leading-relaxed">
+                <div className="space-y-3">
+                  <Quote className="w-7 h-7 text-amber-500" />
+                  <p className="text-sm sm:text-base text-zinc-800 leading-relaxed">
                     {card.quote}
                   </p>
                 </div>
-                <div className="pt-4 border-t border-zinc-200">
+                <div className="pt-3 border-t border-zinc-200">
                   <p className="font-bold text-base text-zinc-950">{card.author}</p>
-                  <p className="text-sm text-emerald-700 font-medium">{card.role}</p>
+                  <p className="text-xs font-semibold text-emerald-700">{card.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Row 2: Coming Right */}
+        <div className="overflow-hidden py-2 mt-4">
+          <div className="animate-marquee-right gap-6 px-3">
+            {marqueeLoop.slice().reverse().map((card, i) => (
+              <div
+                key={`r2-${i}`}
+                className="w-[340px] sm:w-[400px] shrink-0 p-7 rounded-3xl bg-white border border-zinc-200 shadow-sm flex flex-col justify-between space-y-5"
+              >
+                <div className="space-y-3">
+                  <Quote className="w-7 h-7 text-emerald-600" />
+                  <p className="text-sm sm:text-base text-zinc-800 leading-relaxed">
+                    {card.quote}
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-zinc-200">
+                  <p className="font-bold text-base text-zinc-950">{card.author}</p>
+                  <p className="text-xs font-semibold text-amber-600">{card.role}</p>
                 </div>
               </div>
             ))}
@@ -677,25 +662,25 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 12. PORTFOLIO & SHERYIANS-STYLE 3-IMAGE GALLERY */}
-      <section className="py-20 sm:py-24 bg-[#090B0D] text-white">
+      {/* 12. PORTFOLIO & SHERYIANS-STYLE 3-IMAGE GALLERY (Clean White) */}
+      <section className="py-16 sm:py-20 bg-[#FAF8F4] text-zinc-900 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
           <div className="space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2">
-                <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-400">
+                <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
                   Development Showcases
                 </span>
-                <h2 className="text-3xl sm:text-5xl font-extrabold text-white">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-950">
                   {t.sections.portfolioTitle}
                 </h2>
-                <p className="text-base text-zinc-300 max-w-2xl">
+                <p className="text-base text-zinc-700 max-w-2xl">
                   {t.sections.portfolioSubtitle}
                 </p>
               </div>
               <Link
                 href="/portfolio"
-                className="text-sm font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5"
+                className="text-sm font-bold text-emerald-700 hover:text-emerald-600 inline-flex items-center gap-1.5"
               >
                 <span>View Portfolio</span>
                 <ArrowRight className="w-4 h-4" />
@@ -706,9 +691,9 @@ export function HomeClient({
               {portfolio.map((p) => (
                 <div
                   key={p.id}
-                  className="rounded-2xl border border-zinc-800 bg-[#111418] overflow-hidden flex flex-col"
+                  className="rounded-2xl border border-zinc-200 bg-white overflow-hidden flex flex-col shadow-sm"
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-zinc-900 relative">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-zinc-100 relative">
                     <img
                       src={p.imageUrl}
                       alt={p.title}
@@ -716,26 +701,26 @@ export function HomeClient({
                       className="w-full h-full object-cover"
                     />
                     {p.isIllustrative && (
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/80 border border-zinc-700 text-xs font-medium text-amber-300">
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 border border-zinc-300 text-xs font-semibold text-amber-700">
                         Illustrative Concept
                       </span>
                     )}
                   </div>
                   <div className="p-6 flex-1 flex flex-col justify-between space-y-3">
                     <div>
-                      <span className="text-xs font-semibold text-emerald-400">
+                      <span className="text-xs font-bold text-emerald-700">
                         {p.category}
                       </span>
-                      <h3 className="text-lg font-bold text-white mt-1">
+                      <h3 className="text-lg font-bold text-zinc-950 mt-1">
                         {p.title}
                       </h3>
-                      <p className="text-sm text-zinc-300 mt-2 leading-relaxed">
+                      <p className="text-sm text-zinc-700 mt-2 leading-relaxed">
                         {p.description}
                       </p>
                     </div>
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-400 hover:text-emerald-300 pt-2"
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-600 pt-2"
                     >
                       <span>Develop a Similar Product</span>
                       <ArrowRight className="w-4 h-4" />
@@ -746,22 +731,22 @@ export function HomeClient({
             </div>
           </div>
 
-          <div className="space-y-8 pt-6 border-t border-zinc-800/80">
+          <div className="space-y-8 pt-6 border-t border-zinc-200">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2">
-                <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-400">
+                <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
                   Visual Archive
                 </span>
-                <h2 className="text-3xl sm:text-5xl font-extrabold text-white">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-950">
                   {t.sections.galleryTitle}
                 </h2>
-                <p className="text-base text-zinc-300 max-w-2xl">
+                <p className="text-base text-zinc-700 max-w-2xl">
                   {t.sections.gallerySubtitle}
                 </p>
               </div>
               <Link
                 href="/gallery"
-                className="text-sm font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5"
+                className="text-sm font-bold text-emerald-700 hover:text-emerald-600 inline-flex items-center gap-1.5"
               >
                 <span>Open Full Gallery</span>
                 <ArrowRight className="w-4 h-4" />
@@ -775,14 +760,14 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 13. WHY CHOOSE US + FINAL CTA (Crisp White Section) */}
-      <section className="py-20 sm:py-24 bg-white text-zinc-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+      {/* 13. WHY CHOOSE US + FINAL CTA */}
+      <section className="py-16 sm:py-20 bg-white text-zinc-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-14">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
               {t.sections.trustTitle}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-zinc-950">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-950">
               {t.sections.whyTitle}
             </h2>
             <p className="text-base text-zinc-700">{t.sections.trustSubtitle}</p>
@@ -792,7 +777,7 @@ export function HomeClient({
             {t.sections.whyPoints.map((point) => (
               <div
                 key={point}
-                className="p-6 rounded-2xl border border-zinc-200 bg-[#FAF9F6] flex items-start gap-3"
+                className="p-6 rounded-2xl border border-zinc-200 bg-[#FAF8F4] flex items-start gap-3"
               >
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <p className="text-base font-semibold text-zinc-900 leading-relaxed">
@@ -802,23 +787,23 @@ export function HomeClient({
             ))}
           </div>
 
-          <div className="rounded-3xl border border-emerald-500/40 bg-zinc-950 text-white p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div className="rounded-3xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-[#FAF8F4] to-amber-50 p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="space-y-3 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider">
                 <Award className="w-4 h-4" />
                 <span>Free Expert Consultation</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-zinc-950">
                 {t.sections.ctaTitle}
               </h2>
-              <p className="text-base sm:text-lg text-zinc-200 max-w-xl">
+              <p className="text-base sm:text-lg text-zinc-700 max-w-xl">
                 {t.sections.ctaSubtitle}
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-base transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base transition-colors"
               >
                 <PhoneCall className="w-4 h-4" />
                 <span>{t.sections.ctaButton}</span>
@@ -827,7 +812,7 @@ export function HomeClient({
                 href="https://wa.me/918762784848"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-4 rounded-xl border border-zinc-700 hover:border-emerald-400 text-white font-semibold text-base transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-4 rounded-xl border border-zinc-300 bg-white hover:border-emerald-600 text-zinc-900 font-semibold text-base transition-colors"
               >
                 <span>WhatsApp +91 8762784848</span>
               </a>

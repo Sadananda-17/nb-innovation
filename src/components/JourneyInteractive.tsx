@@ -47,15 +47,15 @@ export function JourneyInteractive({ compact = false }: { compact?: boolean }) {
     <div ref={wrapRef} className="space-y-8">
       {/* Progress Bar */}
       <div className="journey-animate space-y-2">
-        <div className="flex items-center justify-between text-xs text-zinc-400">
+        <div className="flex items-center justify-between text-sm text-zinc-700 font-medium">
           <span>
-            Stage <strong className="text-emerald-400">{current.step}</strong> of 11
+            Stage <strong className="text-emerald-700">{current.step}</strong> of 11
           </span>
           <span>{Math.round(progress)}% to Market-Ready</span>
         </div>
-        <div className="h-2 w-full rounded-full bg-zinc-800 overflow-hidden">
+        <div className="h-2.5 w-full rounded-full bg-zinc-200 overflow-hidden">
           <motion.div
-            className="h-full bg-gradient-to-r from-emerald-500 via-emerald-300 to-amber-400"
+            className="h-full bg-gradient-to-r from-emerald-600 via-emerald-500 to-amber-500"
             animate={{ width: `${progress}%` }}
             transition={{ duration: 0.4, ease: "easeOut" }}
           />
@@ -72,10 +72,10 @@ export function JourneyInteractive({ compact = false }: { compact?: boolean }) {
             <button
               key={stage.step}
               onClick={() => setActiveIdx(idx)}
-              className={`shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+              className={`shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all ${
                 activeIdx === idx
-                  ? "bg-emerald-500 text-zinc-950 border-emerald-400 shadow-lg shadow-emerald-500/20"
-                  : "bg-zinc-900/80 text-zinc-300 border-zinc-800 hover:border-zinc-700"
+                  ? "bg-emerald-600 text-white border-emerald-600 shadow-md"
+                  : "bg-[#FAF8F4] text-zinc-800 border-zinc-200 hover:border-emerald-500"
               }`}
             >
               {stage.step}. {stTitle}
@@ -87,13 +87,13 @@ export function JourneyInteractive({ compact = false }: { compact?: boolean }) {
       {/* Active Stage Showcase */}
       <motion.div
         key={current.step}
-        initial={{ opacity: 0, y: 16, scale: 0.99 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
-        className="journey-animate grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-zinc-800 bg-[#111418] p-6 sm:p-8"
+        className="journey-animate grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-zinc-200 bg-[#FAF8F4] p-6 sm:p-8 shadow-sm"
       >
         <div className="lg:col-span-5">
-          <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-zinc-900 border border-zinc-800">
+          <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-white border border-zinc-200">
             <img
               src={current.image}
               alt={current.title}
@@ -102,16 +102,16 @@ export function JourneyInteractive({ compact = false }: { compact?: boolean }) {
           </div>
         </div>
         <div className="lg:col-span-7 space-y-4">
-          <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
+          <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold">
             STAGE {current.step}
           </span>
-          <h3 className="text-2xl sm:text-3xl font-bold text-white">
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-zinc-950">
             {current.title}
           </h3>
-          <p className="text-base font-medium text-emerald-300">
+          <p className="text-base sm:text-lg font-semibold text-emerald-700">
             {current.summary}
           </p>
-          <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+          <p className="text-base text-zinc-700 leading-relaxed">
             {current.detail}
           </p>
 
@@ -119,13 +119,13 @@ export function JourneyInteractive({ compact = false }: { compact?: boolean }) {
             {activeIdx < JOURNEY_STAGES.length - 1 ? (
               <button
                 onClick={() => setActiveIdx((i) => i + 1)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors"
               >
                 <span>Next Stage</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             ) : (
-              <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-semibold">
+              <div className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-sm font-bold">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Market-Ready Brand Achieved</span>
               </div>
@@ -133,14 +133,14 @@ export function JourneyInteractive({ compact = false }: { compact?: boolean }) {
             {compact ? (
               <Link
                 href="/journey"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-700 hover:border-emerald-400 text-zinc-200 text-xs font-medium"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-zinc-300 bg-white hover:border-emerald-600 text-zinc-900 text-sm font-semibold"
               >
                 <span>Full 11-Stage Experience</span>
               </Link>
             ) : (
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-700 hover:border-emerald-400 text-zinc-200 text-xs font-medium"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-zinc-300 bg-white hover:border-emerald-600 text-zinc-900 text-sm font-semibold"
               >
                 <span>Start Stage 01 With Us</span>
               </Link>

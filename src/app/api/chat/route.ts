@@ -10,7 +10,7 @@ const chatSchema = z.object({
 });
 
 const SYSTEM_PROMPT = `You are the NB INNOVATION AI Food Technology Assistant.
-NB INNOVATION is a food technology, R&D, recipe formulation, testing support, machinery guidance, FSSAI labelling support, branding, packaging, and product launch partner founded by Nandan Bandal.
+NB INNOVATION is a food technology, R&D, recipe formulation, testing support, machinery guidance, FSSAI labelling support, branding, packaging, and product launch partner founded by Nandan.
 Contact: nandanbandal123@gmail.com | Mobile & WhatsApp: +91 8762784848.
 Rules:
 - Be helpful, concise, scientific, and business-focused.
@@ -39,7 +39,7 @@ function getGroundedReply(message: string, lang: "en" | "hi" | "kn"): string {
     if (lang === "kn") {
       return "ಗ್ರಾಹಕರು ಮತ್ತು ಚಿಲ್ಲರೆ ವ್ಯಾಪಾರಿಗಳ ವಿಶ್ವಾಸಕ್ಕಾಗಿ FSSAI ಅನುಸರಣೆ ಅತ್ಯಗತ್ಯ. NB INNOVATION ನಿಮಗೆ FSSAI ನೋಂದಣಿ/ಪರವಾನಗಿ ಮಾರ್ಗದರ್ಶನ, ಪದಾರ್ಥಗಳ ಪಟ್ಟಿ, ಅಲರ್ಜಿನ್ ಘೋಷಣೆ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಫಲಕ ಸಿದ್ಧಪಡಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಉಚಿತ ಸಮಾಲೋಚನೆಗಾಗಿ +91 8762784848 ಗೆ ಸಂಪರ್ಕಿಸಿ.";
     }
-    return "FSSAI readiness is essential for building consumer and retail trust. NB INNOVATION guides you through FSSAI category readiness, ingredient ordering, allergen declarations, veg/non-veg symbols, and nutrition panel structuring. Note: official licenses are issued by FSSAI authorities. Book a free consultation with Nandan Bandal (+91 8762784848) to review your label!";
+    return "FSSAI readiness is essential for building consumer and retail trust. NB INNOVATION guides you through FSSAI category readiness, ingredient ordering, allergen declarations, veg/non-veg symbols, and nutrition panel structuring. Note: official licenses are issued by FSSAI authorities. Book a free consultation with Nandan (+91 8762784848) to review your label!";
   }
 
   // 3. Testing Equipment intent
@@ -64,7 +64,7 @@ function getGroundedReply(message: string, lang: "en" | "hi" | "kn"): string {
 
   // 7. Founder intent
   if (q.includes("founder") || q.includes("nandan") || q.includes("who")) {
-    return "NB INNOVATION was founded by Nandan Bandal, a food entrepreneur and brand builder with hands-on experience across food R&D, production, manufacturing, packaging, labelling, industry expos, and 100+ client engagements. Reach him at nandanbandal123@gmail.com or +91 8762784848.";
+    return "NB INNOVATION was founded by Nandan, a food entrepreneur and brand builder with hands-on experience across food R&D, production, manufacturing, packaging, labelling, industry expos, and 100+ client engagements. Reach him at nandanbandal123@gmail.com or +91 8762784848.";
   }
 
   // 8. Price / Consultation / Contact intent

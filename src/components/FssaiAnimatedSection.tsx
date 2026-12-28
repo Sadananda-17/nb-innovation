@@ -60,11 +60,11 @@ export function FssaiAnimatedSection() {
       gsap.from(".fssai-progress-line", {
         scaleX: 0,
         transformOrigin: "left center",
-        duration: 1.1,
+        duration: 1.0,
         ease: "power2.out",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 75%",
+          start: "top 85%",
           once: true,
         },
       });
@@ -76,25 +76,24 @@ export function FssaiAnimatedSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-20 sm:py-28 bg-[#090B0D] border-y border-zinc-800/80 overflow-hidden"
+      className="relative py-20 sm:py-24 bg-[#FAF8F4] text-zinc-900 border-y border-zinc-200 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.08),transparent_55%)] pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Content */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="fssai-reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-300 text-[11px] font-semibold uppercase tracking-[0.18em]">
-              <ShieldCheck className="w-3.5 h-3.5" />
+            <div className="fssai-reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/40 bg-amber-50 text-amber-800 text-xs font-bold uppercase tracking-[0.18em]">
+              <ShieldCheck className="w-4 h-4 text-amber-600" />
               <span>{t.sections.fssaiBadge}</span>
             </div>
 
-            <h2 className="fssai-reveal text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+            <h2 className="fssai-reveal text-3xl sm:text-5xl font-extrabold text-zinc-950 leading-tight">
               {t.sections.fssaiTitle}
             </h2>
 
-            <div className="fssai-progress-line h-1 w-28 bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full" />
+            <div className="fssai-progress-line h-1 w-32 bg-gradient-to-r from-amber-500 to-emerald-600 rounded-full" />
 
-            <p className="fssai-reveal text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+            <p className="fssai-reveal text-zinc-700 text-base sm:text-lg leading-relaxed max-w-2xl">
               {t.sections.fssaiSubtitle}
             </p>
 
@@ -104,13 +103,13 @@ export function FssaiAnimatedSection() {
                 return (
                   <div
                     key={item.title}
-                    className="fssai-reveal p-4 rounded-2xl border border-zinc-800 bg-[#111418]/90 hover:border-emerald-500/40 transition-colors"
+                    className="fssai-reveal p-5 rounded-2xl border border-zinc-200 bg-white hover:border-emerald-500 transition-colors shadow-sm"
                   >
-                    <Icon className="w-5 h-5 text-amber-400 mb-2.5" />
-                    <h3 className="text-sm font-semibold text-white mb-1">
+                    <Icon className="w-6 h-6 text-amber-600 mb-2.5" />
+                    <h3 className="text-base font-bold text-zinc-950 mb-1">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-zinc-400 leading-relaxed">
+                    <p className="text-sm text-zinc-700 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -121,14 +120,14 @@ export function FssaiAnimatedSection() {
             <div className="fssai-reveal flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="/fssai"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-semibold text-sm transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition-colors"
               >
                 <span>Explore FSSAI Guide</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/contact?service=food-labelling-support"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-zinc-700 hover:border-emerald-400 text-white text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-zinc-300 bg-white hover:border-emerald-600 text-zinc-900 text-sm font-semibold transition-colors"
               >
                 <span>Request Labelling Review</span>
               </Link>
@@ -137,34 +136,34 @@ export function FssaiAnimatedSection() {
 
           {/* Right Visual Card */}
           <div className="lg:col-span-5 fssai-reveal">
-            <div className="relative rounded-3xl border border-zinc-800 bg-[#111418] p-4 shadow-2xl">
-              <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-zinc-900">
+            <div className="relative rounded-3xl border border-zinc-200 bg-white p-5 shadow-lg">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-zinc-100">
                 <img
                   src="/images/fssai/1.jpeg"
                   alt="FSSAI Food Safety and Compliance Guidance"
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>
-              <div className="mt-4 p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 space-y-2">
+              <div className="mt-4 p-4 rounded-2xl bg-[#FAF8F4] border border-zinc-200 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                     Why FSSAI Matters
                   </span>
-                  <span className="text-[11px] text-amber-300 font-medium">
+                  <span className="text-xs text-amber-700 font-bold">
                     Trust Multiplier
                   </span>
                 </div>
-                <ul className="space-y-1.5 text-xs text-zinc-300">
+                <ul className="space-y-2 text-sm text-zinc-800">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>Essential for Amazon, Flipkart, Blinkit &amp; retail shelves</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>Prevents costly packaging reprints &amp; compliance penalties</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>Signals food safety discipline to distributors &amp; buyers</span>
                   </li>
                 </ul>

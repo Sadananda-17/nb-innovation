@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     template: "%s | NB INNOVATION",
   },
   description:
-    "Where Food Ideas Become Future Brands. End-to-end food product R&D, recipe formulation, testing support, FSSAI labelling, machinery guidance, and packaging design by Nandan Bandal.",
+    "Where Food Ideas Become Future Brands. End-to-end food product R&D, recipe formulation, testing support, FSSAI labelling, machinery guidance, and packaging design by Nandan.",
   keywords: [
     "NB INNOVATION",
     "Food Product Development",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     "Recipe Formulation",
     "FSSAI Labelling Support",
     "Food Packaging Design",
-    "Nandan Bandal",
+    "Nandan",
   ],
   openGraph: {
     title: "NB INNOVATION — From Food Idea to Market-Ready Brand",
@@ -69,7 +69,7 @@ export default function RootLayout({
       lang="en"
       className={`${jakarta.variable} ${inter.variable} ${devanagari.variable} ${kannada.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#090B0D] text-zinc-100">
+      <body className="min-h-full flex flex-col bg-white text-zinc-900">
         <LanguageProvider>
           <Preloader />
           <Navbar />

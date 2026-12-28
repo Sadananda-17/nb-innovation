@@ -15,7 +15,7 @@ export function Footer() {
             and brand packaging under one roof.
           </p>
           <p className="text-xs text-zinc-500">
-            Founded by <span className="text-zinc-200 font-medium">Nandan Bandal</span>
+            Founded by <span className="text-zinc-200 font-medium">Nandan</span>
           </p>
         </div>
 

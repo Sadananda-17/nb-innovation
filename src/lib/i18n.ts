@@ -178,7 +178,7 @@ export const DICTIONARY: Record<Locale, Translations> = {
         "Built through hands-on food R&D, startup collaborations, industry expos, and practical manufacturing guidance.",
       ctaTitle: "Ready to Turn Your Food Idea Into Reality?",
       ctaSubtitle:
-        "Book a free expert consultation with Nandan Bandal and the NB INNOVATION team.",
+        "Book a free expert consultation with Nandan and the NB INNOVATION team.",
       ctaButton: "Book Free Consultation",
     },
     chatbot: {
@@ -281,7 +281,7 @@ export const DICTIONARY: Record<Locale, Translations> = {
         "फूड R&D, स्टार्टअप सहयोग, इंडस्ट्री एक्सपो और व्यावहारिक मैन्युफैक्चरिंग मार्गदर्शन से निर्मित।",
       ctaTitle: "क्या आप अपने फूड आइडिया को हकीकत में बदलने के लिए तैयार हैं?",
       ctaSubtitle:
-        "नंदन बंदल और NB INNOVATION टीम के साथ निःशुल्क विशेषज्ञ परामर्श बुक करें।",
+        "नंदन और NB INNOVATION टीम के साथ निःशुल्क विशेषज्ञ परामर्श बुक करें।",
       ctaButton: "निःशुल्क परामर्श बुक करें",
     },
     chatbot: {
@@ -384,7 +384,7 @@ export const DICTIONARY: Record<Locale, Translations> = {
         "ಆಹಾರ R&D, ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಸಹಯೋಗ, ಉದ್ಯಮ ಎಕ್ಸ್‌ಪೋಗಳು ಮತ್ತು ಪ್ರಾಯೋಗಿಕ ಉತ್ಪಾದನಾ ಮಾರ್ಗದರ್ಶನ.",
       ctaTitle: "ನಿಮ್ಮ ಆಹಾರದ ಕಲ್ಪನೆಯನ್ನು ನನಸಾಗಿಸಲು ಸಿದ್ಧರಿದ್ದೀರಾ?",
       ctaSubtitle:
-        "ನಂದನ್ ಬಂದಲ್ ಮತ್ತು NB INNOVATION ತಂಡದೊಂದಿಗೆ ಉಚಿತ ತಜ್ಞರ ಸಮಾಲೋಚನೆ ಬುಕ್ ಮಾಡಿ.",
+        "ನಂದನ್ ಮತ್ತು NB INNOVATION ತಂಡದೊಂದಿಗೆ ಉಚಿತ ತಜ್ಞರ ಸಮಾಲೋಚನೆ ಬುಕ್ ಮಾಡಿ.",
       ctaButton: "ಉಚಿತ ಸಮಾಲೋಚನೆ ಬುಕ್ ಮಾಡಿ",
     },
     chatbot: {
