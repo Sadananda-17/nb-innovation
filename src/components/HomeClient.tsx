@@ -358,13 +358,13 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 4. COMPACT 15 SERVICES DIRECTORY (Clean, Compact, No Long Paragraphs) */}
+      {/* 4. TWO-COLUMN SERVICES: PRODUCT DEVELOPMENT vs BUSINESS & MARKETING DEVELOPMENT */}
       <section className="py-16 sm:py-20 bg-white text-zinc-900 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
               <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
-                15 Specialized Services
+                Integrated Product &amp; Business Solutions
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-950">
                 {t.sections.servicesTitle}
@@ -379,28 +379,87 @@ export function HomeClient({
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {services.map((s, idx) => {
-              const tr =
-                locale !== "en" ? SERVICE_TRANSLATIONS[s.slug]?.[locale] : null;
-              return (
-                <Link
-                  key={s.id}
-                  href={`/services/${s.slug}`}
-                  className="group px-5 py-4 rounded-xl border border-zinc-200 bg-[#FAF8F4] hover:border-emerald-600 hover:bg-emerald-50/50 transition-all flex items-center justify-between gap-3"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-xs font-mono font-bold text-emerald-700 shrink-0">
-                      {String(idx + 1).padStart(2, "0")}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Left Column: Product Development */}
+            <div className="rounded-3xl border border-zinc-200 bg-[#FAF8F4] p-6 sm:p-8 space-y-5">
+              <div className="flex items-center justify-between border-b border-zinc-200 pb-4">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                    Food Science &amp; R&amp;D
+                  </span>
+                  <h3 className="text-2xl font-extrabold text-zinc-950 mt-0.5">
+                    Product Development
+                  </h3>
+                </div>
+                <FlaskConical className="w-6 h-6 text-emerald-700" />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {services
+                  .filter(
+                    (s) =>
+                      ![
+                        "marketing-consultation",
+                        "product-launch-support",
+                        "business-consultation",
+                      ].includes(s.slug)
+                  )
+                  .map((s, idx) => {
+                    const tr =
+                      locale !== "en" ? SERVICE_TRANSLATIONS[s.slug]?.[locale] : null;
+                    return (
+                      <Link
+                        key={s.id}
+                        href={`/services/${s.slug}`}
+                        className="group px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white hover:border-emerald-600 transition-all flex items-center justify-between gap-2"
+                      >
+                        <span className="text-xs sm:text-sm font-semibold text-zinc-900 group-hover:text-emerald-700 truncate">
+                          {String(idx + 1).padStart(2, "0")}. {tr?.title || s.title}
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                      </Link>
+                    );
+                  })}
+              </div>
+            </div>
+
+            {/* Right Column: Business & Marketing Development */}
+            <div className="rounded-3xl border border-zinc-200 bg-[#FAF8F4] p-6 sm:p-8 space-y-5">
+              <div className="flex items-center justify-between border-b border-zinc-200 pb-4">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
+                    Led by Pramath Hegde
+                  </span>
+                  <h3 className="text-2xl font-extrabold text-zinc-950 mt-0.5">
+                    Business &amp; Marketing Development
+                  </h3>
+                </div>
+                <Layers className="w-6 h-6 text-amber-600" />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {[
+                  { label: "Marketing & Brand Development", href: "/services/branding-and-brand-identity" },
+                  { label: "Social Media & Digital Marketing", href: "/services/marketing-consultation" },
+                  { label: "Product Costing & Pricing Strategy", href: "/services/business-consultation" },
+                  { label: "Business Strategy & Growth Planning", href: "/services/business-consultation" },
+                  { label: "Client & Customer Acquisition", href: "/services/marketing-consultation" },
+                  { label: "Market Research & Competitor Analysis", href: "/services/marketing-consultation" },
+                  { label: "Financial Planning & Profitability Analysis", href: "/services/business-consultation" },
+                  { label: "Sales Strategy & Lead Generation", href: "/services/marketing-consultation" },
+                  { label: "Go-to-Market Strategy & Product Launch", href: "/services/product-launch-support" },
+                ].map((item, idx) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="group px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white hover:border-amber-500 transition-all flex items-center justify-between gap-2"
+                  >
+                    <span className="text-xs sm:text-sm font-semibold text-zinc-900 group-hover:text-amber-700 truncate">
+                      {String(idx + 1).padStart(2, "0")}. {item.label}
                     </span>
-                    <span className="text-sm sm:text-base font-bold text-zinc-900 group-hover:text-emerald-800 truncate">
-                      {tr?.title || s.title}
-                    </span>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-emerald-700 shrink-0 transition-transform group-hover:translate-x-1" />
-                </Link>
-              );
-            })}
+                    <ArrowRight className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
