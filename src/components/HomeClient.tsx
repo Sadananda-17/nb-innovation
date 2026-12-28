@@ -604,24 +604,34 @@ export function HomeClient({
       {/* 10. MEET OUR FOUNDER — NANDAN (Clean Card, No Photo, No Surname) */}
       <FounderSection />
 
-      {/* 11. CONTINUOUS CSS "GOING & COMING" REVIEWS / HIGHLIGHTS MARQUEE */}
+      {/* 11. CONTINUOUS CSS MOVING HIGHLIGHTS MARQUEE */}
       <section className="py-16 sm:py-20 bg-white text-zinc-900 border-b border-zinc-200 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-10 space-y-2">
-          <span className="text-sm font-bold uppercase tracking-[0.2em] text-amber-600">
-            Client Trust &amp; Collaboration Highlights
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-950">
-            What Founders Value About NB INNOVATION
-          </h2>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-amber-600">
+              Client Trust &amp; Collaboration Highlights
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-950">
+              What Founders Value About NB INNOVATION
+            </h2>
+          </div>
+          <Link
+            href="/contact"
+            className="text-sm font-bold text-emerald-700 hover:text-emerald-600 inline-flex items-center gap-1.5 shrink-0"
+          >
+            <span>Start Your Project</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
-        {/* Row 1: Moving Left */}
-        <div className="overflow-hidden py-2">
+        <div className="relative overflow-hidden py-3">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-white to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-white to-transparent z-10" />
           <div className="animate-marquee-left gap-6 px-3">
             {marqueeLoop.map((card, i) => (
               <div
                 key={`r1-${i}`}
-                className="w-[340px] sm:w-[400px] shrink-0 p-7 rounded-3xl bg-[#FAF8F4] border border-zinc-200 shadow-sm flex flex-col justify-between space-y-5"
+                className="w-[330px] sm:w-[390px] shrink-0 p-7 rounded-3xl bg-[#FAF8F4] border border-zinc-200 shadow-sm flex flex-col justify-between space-y-5"
               >
                 <div className="space-y-3">
                   <Quote className="w-7 h-7 text-amber-500" />
@@ -632,29 +642,6 @@ export function HomeClient({
                 <div className="pt-3 border-t border-zinc-200">
                   <p className="font-bold text-base text-zinc-950">{card.author}</p>
                   <p className="text-xs font-semibold text-emerald-700">{card.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Row 2: Coming Right */}
-        <div className="overflow-hidden py-2 mt-4">
-          <div className="animate-marquee-right gap-6 px-3">
-            {marqueeLoop.slice().reverse().map((card, i) => (
-              <div
-                key={`r2-${i}`}
-                className="w-[340px] sm:w-[400px] shrink-0 p-7 rounded-3xl bg-white border border-zinc-200 shadow-sm flex flex-col justify-between space-y-5"
-              >
-                <div className="space-y-3">
-                  <Quote className="w-7 h-7 text-emerald-600" />
-                  <p className="text-sm sm:text-base text-zinc-800 leading-relaxed">
-                    {card.quote}
-                  </p>
-                </div>
-                <div className="pt-3 border-t border-zinc-200">
-                  <p className="font-bold text-base text-zinc-950">{card.author}</p>
-                  <p className="text-xs font-semibold text-amber-600">{card.role}</p>
                 </div>
               </div>
             ))}
