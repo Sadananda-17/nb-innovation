@@ -17,7 +17,6 @@ import {
   PhoneCall,
   ChevronDown,
   X,
-  Quote,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { SERVICE_TRANSLATIONS, CATEGORY_TRANSLATIONS } from "@/lib/translations-content";
@@ -73,34 +72,73 @@ interface PortfolioSummary {
   imageUrl: string;
 }
 
-const EXPERIENCE_CARDS = [
+const MARQUEE_ROW_1 = [
   {
-    tag: "Startup R&D & Formulation",
+    badge: "R&D",
+    badgeColor: "bg-emerald-600 text-white",
+    title: "Food Product R&D",
+    subtitle: "Startup & D2C Track",
     quote:
-      "Structured bench-top trials, commercial recipe standardization, and shelf-life planning that help food founders move from kitchen samples to retail-ready batches.",
-    author: "Startup & D2C Track",
-    role: "100+ Client Projects Guided",
+      "Structured bench-top trials and commercial recipe standardization that turn kitchen concepts into repeatable retail products.",
   },
   {
-    tag: "FSSAI & Packaging Readiness",
+    badge: "FS",
+    badgeColor: "bg-amber-600 text-white",
+    title: "FSSAI & Labelling Support",
+    subtitle: "Regulatory Readiness",
     quote:
-      "Clear guidance on FSSAI category alignment, nutrition panels, ingredient declarations, and barrier packaging so new brands launch with confidence.",
-    author: "Compliance & Packaging",
-    role: "End-to-End Brand Studio",
+      "Clear guidance on FSSAI category alignment, nutrition panels, allergen declarations, and compliant packaging artwork.",
   },
   {
-    tag: "Machinery & Scale-Up",
+    badge: "PK",
+    badgeColor: "bg-zinc-900 text-white",
+    title: "3D Packaging & Barrier Specs",
+    subtitle: "Brand Studio",
     quote:
-      "Practical manufacturing consultation covering equipment selection, processing parameters, and pilot production workflows tailored to your budget.",
-    author: "Manufacturing Advisory",
-    role: "Idea-to-Market Ecosystem",
+      "Moisture and oxygen barrier selection paired with shelf-stopping pouch, jar, and bottle design.",
   },
   {
-    tag: "Testing & Quality Discipline",
+    badge: "MF",
+    badgeColor: "bg-emerald-700 text-white",
+    title: "Manufacturing & Scale-Up",
+    subtitle: "Production Advisory",
     quote:
-      "Analytical evaluation across moisture, Brix, pH, texture, and stability parameters so every batch maintains consistent taste and safety.",
-    author: "Quality & Lab Support",
-    role: "Science-First Approach",
+      "Practical guidance on machinery sizing, processing parameters, and pilot production workflows.",
+  },
+];
+
+const MARQUEE_ROW_2 = [
+  {
+    badge: "QC",
+    badgeColor: "bg-amber-700 text-white",
+    title: "Testing & Quality Support",
+    subtitle: "Analytical Rigor",
+    quote:
+      "Evaluation across moisture, Brix, pH, texture, and stability parameters so every batch stays consistent.",
+  },
+  {
+    badge: "IN",
+    badgeColor: "bg-emerald-600 text-white",
+    title: "Ingredient Selection",
+    subtitle: "Clean-Label Sourcing",
+    quote:
+      "Strategic selection of flours, proteins, natural sweeteners, and stabilizers balancing taste and unit cost.",
+  },
+  {
+    badge: "BR",
+    badgeColor: "bg-zinc-900 text-white",
+    title: "Brand Identity & Positioning",
+    subtitle: "Market Differentiation",
+    quote:
+      "Memorable food brand storytelling, visual identity, and retail pitch readiness built for consumer trust.",
+  },
+  {
+    badge: "LN",
+    badgeColor: "bg-emerald-700 text-white",
+    title: "Product Launch Support",
+    subtitle: "100+ Clients Served",
+    quote:
+      "Coordinated launch preparation from sample kits and industry expos to marketplace and retail debut.",
   },
 ];
 
@@ -174,7 +212,8 @@ export function HomeClient({
     return () => ctx.revert();
   }, []);
 
-  const marqueeLoop = [...EXPERIENCE_CARDS, ...EXPERIENCE_CARDS];
+  const row1Loop = [...MARQUEE_ROW_1, ...MARQUEE_ROW_1];
+  const row2Loop = [...MARQUEE_ROW_2, ...MARQUEE_ROW_2];
 
   return (
     <div ref={rootRef} className="overflow-hidden bg-white text-zinc-900">
@@ -604,44 +643,81 @@ export function HomeClient({
       {/* 10. MEET OUR FOUNDER — NANDAN (Clean Card, No Photo, No Surname) */}
       <FounderSection />
 
-      {/* 11. CONTINUOUS CSS MOVING HIGHLIGHTS MARQUEE */}
+      {/* 11. SHERYIANS-STYLE 2-ROW OPPOSITE-MOVING MARQUEE */}
       <section className="py-16 sm:py-20 bg-white text-zinc-900 border-b border-zinc-200 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <span className="text-sm font-bold uppercase tracking-[0.2em] text-amber-600">
-              Client Trust &amp; Collaboration Highlights
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-950">
-              What Founders Value About NB INNOVATION
-            </h2>
-          </div>
-          <Link
-            href="/contact"
-            className="text-sm font-bold text-emerald-700 hover:text-emerald-600 inline-flex items-center gap-1.5 shrink-0"
-          >
-            <span>Start Your Project</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-10 text-center space-y-3">
+          <span className="inline-block px-4 py-1 rounded-full border border-zinc-300 bg-[#FAF8F4] text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
+            100+ Clients &amp; Startup Collaborations
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-zinc-950">
+            We Help Founders Build Market-Ready Food Brands.
+          </h2>
         </div>
 
-        <div className="relative overflow-hidden py-3">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-white to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-white to-transparent z-10" />
-          <div className="animate-marquee-left gap-6 px-3">
-            {marqueeLoop.map((card, i) => (
+        {/* Row 1: Moving Left */}
+        <div className="relative overflow-hidden py-2">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-white to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-white to-transparent z-10" />
+          <div className="animate-marquee-left gap-5 px-3">
+            {row1Loop.map((card, i) => (
               <div
                 key={`r1-${i}`}
-                className="w-[330px] sm:w-[390px] shrink-0 p-7 rounded-3xl bg-[#FAF8F4] border border-zinc-200 shadow-sm flex flex-col justify-between space-y-5"
+                className="w-[320px] sm:w-[370px] shrink-0 p-6 rounded-2xl bg-[#FAF8F4] border border-zinc-200 shadow-sm space-y-4"
               >
-                <div className="space-y-3">
-                  <Quote className="w-7 h-7 text-amber-500" />
-                  <p className="text-sm sm:text-base text-zinc-800 leading-relaxed">
+                <div className="flex items-center gap-3">
+                  <div
+                    className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${card.badgeColor}`}
+                  >
+                    {card.badge}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-bold text-sm sm:text-base text-zinc-950 truncate">
+                      {card.title}
+                    </p>
+                    <p className="text-xs text-emerald-700 font-semibold truncate">
+                      {card.subtitle}
+                    </p>
+                  </div>
+                </div>
+                <div className="border-t border-zinc-200 pt-3">
+                  <p className="text-sm text-zinc-700 leading-relaxed">
                     {card.quote}
                   </p>
                 </div>
-                <div className="pt-3 border-t border-zinc-200">
-                  <p className="font-bold text-base text-zinc-950">{card.author}</p>
-                  <p className="text-xs font-semibold text-emerald-700">{card.role}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Row 2: Moving Right */}
+        <div className="relative overflow-hidden py-2 mt-4">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-white to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-white to-transparent z-10" />
+          <div className="animate-marquee-right gap-5 px-3">
+            {row2Loop.map((card, i) => (
+              <div
+                key={`r2-${i}`}
+                className="w-[320px] sm:w-[370px] shrink-0 p-6 rounded-2xl bg-white border border-zinc-200 shadow-sm space-y-4"
+              >
+                <div className="flex items-center gap-3">
+                  <div
+                    className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${card.badgeColor}`}
+                  >
+                    {card.badge}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-bold text-sm sm:text-base text-zinc-950 truncate">
+                      {card.title}
+                    </p>
+                    <p className="text-xs text-amber-600 font-semibold truncate">
+                      {card.subtitle}
+                    </p>
+                  </div>
+                </div>
+                <div className="border-t border-zinc-200 pt-3">
+                  <p className="text-sm text-zinc-700 leading-relaxed">
+                    {card.quote}
+                  </p>
                 </div>
               </div>
             ))}
