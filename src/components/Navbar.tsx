@@ -67,8 +67,8 @@ export function Navbar() {
   return (
     <>
       {/* Top Utility Bar — Email & Mobile on Left */}
-      <div className="bg-[#050608] border-b border-zinc-800/70 text-[11px] text-zinc-400">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-4">
+      <div className="bg-[#050608] border-b border-zinc-800/70 text-xs sm:text-sm text-zinc-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-10 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 sm:gap-6 overflow-x-auto">
             <a
               href="mailto:nandanbandal123@gmail.com"
@@ -125,10 +125,10 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-xs font-medium tracking-wide transition-colors ${
+                  className={`text-sm font-medium tracking-wide transition-colors whitespace-nowrap ${
                     active
                       ? "text-emerald-400"
-                      : "text-zinc-300 hover:text-white"
+                      : "text-zinc-100 hover:text-emerald-300"
                   }`}
                 >
                   {link.label}
