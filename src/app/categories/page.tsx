@@ -1,15 +1,32 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { ArrowRight } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  buildBreadcrumbJsonLd,
+  buildItemListJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata = {
-  title: "10 Food Product Categories",
+export const metadata: Metadata = buildPageMetadata({
+  title: "10 Food Product Categories — Juices, Kurkure Snacks, Frozen & More",
   description:
-    "Explore Snacks, Functional Foods, Pickles & Sauces, Bakery, Beverages, Ready-to-Eat, Spices, Dairy Alternatives, Sweeteners, and Frozen Foods.",
-};
+    "Commercial food R&D & white-label development for Fruit Juices, RTD Beverages, Kurkure & Extruded Snacks, Frozen Parathas & Meals, Millet Mixes, Protein, Pickles, Bakery, Spices & Dairy in India.",
+  path: "/categories",
+  keywords: [
+    "food product development categories India",
+    "kurkure and extruded snacks R&D India",
+    "fruit juice and RTD beverage formulation Karnataka",
+    "frozen food parathas snacks R&D India",
+    "white label snacks juice frozen food India",
+    "millet functional food formulation Karnataka",
+    "pickles sauces ketchup bakery spices R&D India",
+  ],
+});
 
 export default async function CategoriesPage() {
   const categories = await prisma.productCategory.findMany({
@@ -20,6 +37,23 @@ export default async function CategoriesPage() {
 
   return (
     <div className="bg-[#090B0D] py-16 sm:py-24">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Food Categories", path: "/categories" },
+        ])}
+      />
+      <JsonLd
+        data={buildItemListJsonLd({
+          name: "10 Commercial Food Product Categories Developed by NB INNOVATION",
+          path: "/categories",
+          items: categories.map((cat) => ({
+            name: cat.name,
+            path: `/categories/${cat.slug}`,
+            description: cat.description,
+          })),
+        })}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         <div className="max-w-3xl space-y-4">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">
@@ -44,7 +78,9 @@ export default async function CategoriesPage() {
               <div className="aspect-[4/3] w-full overflow-hidden bg-zinc-900">
                 <img
                   src={cat.imageUrl}
-                  alt={cat.name}
+                  alt={`${cat.name} — Food R&D, White Label & Manufacturing by NB INNOVATION`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>

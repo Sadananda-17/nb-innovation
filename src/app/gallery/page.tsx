@@ -1,14 +1,24 @@
 import React from "react";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { GalleryGrid } from "@/components/GalleryGrid";
+import { JsonLd } from "@/components/JsonLd";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata = {
-  title: "Curated Studio & Lab Gallery",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Food R&D Studio & Packaging Lab Gallery",
   description:
-    "Explore NB INNOVATION's curated 3-image Food R&D Studio & Packaging showcase.",
-};
+    "Explore NB INNOVATION (FoodLabX)'s food R&D lab trials, white-label product development studio, and retail-ready packaging showcase in Karnataka, India.",
+  path: "/gallery",
+  keywords: [
+    "food R&D lab gallery Karnataka",
+    "food packaging studio India",
+    "NB INNOVATION FoodLabX studio",
+  ],
+  image: "/images/gallery/1.jpeg",
+});
 
 export default async function GalleryPage() {
   const items = await prisma.galleryItem.findMany({
@@ -26,6 +36,12 @@ export default async function GalleryPage() {
 
   return (
     <div className="bg-[#090B0D] py-16 sm:py-24">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Gallery", path: "/gallery" },
+        ])}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
         <div className="max-w-3xl space-y-4">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">

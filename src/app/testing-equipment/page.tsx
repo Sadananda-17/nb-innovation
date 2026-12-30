@@ -1,15 +1,32 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { Microscope, ArrowRight } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  buildBreadcrumbJsonLd,
+  buildItemListJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata = {
-  title: "Testing Equipment & Quality Lab",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Food Testing Lab & Shelf-Life Quality Support in Karnataka",
   description:
-    "Explore the analytical and quality-evaluation instruments supporting food safety, moisture, Aw, pH, Brix, texture, and packaging seal integrity.",
-};
+    "Food analytical testing & shelf-life validation in Karnataka & India: moisture, water activity (Aw), Kjeldahl protein, Soxhlet fat, dietary fiber, pH, Brix & texture analysis.",
+  path: "/testing-equipment",
+  keywords: [
+    "food testing lab Karnataka",
+    "shelf life testing food India",
+    "food quality assurance consultancy Bengaluru",
+    "food analytical testing instruments Karnataka",
+    "Brix pH moisture protein fat testing India",
+    "NB INNOVATION testing lab",
+  ],
+  image: "/images/testing/1.jpeg",
+});
 
 export default async function TestingEquipmentPage() {
   const items = await prisma.testingEquipment.findMany({
@@ -19,6 +36,23 @@ export default async function TestingEquipmentPage() {
 
   return (
     <div className="bg-[#090B0D] py-16 sm:py-24">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Testing Equipment & Quality Lab", path: "/testing-equipment" },
+        ])}
+      />
+      <JsonLd
+        data={buildItemListJsonLd({
+          name: "Food Analytical Testing Equipment & Quality Assurance",
+          path: "/testing-equipment",
+          items: items.map((eq) => ({
+            name: eq.name,
+            path: "/testing-equipment",
+            description: eq.purpose,
+          })),
+        })}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         <div className="max-w-3xl space-y-4">
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">
@@ -44,7 +78,9 @@ export default async function TestingEquipmentPage() {
               <div className="aspect-[4/3] w-full overflow-hidden bg-zinc-900">
                 <img
                   src={eq.imageUrl}
-                  alt={eq.name}
+                  alt={`${eq.name} — ${eq.category} Food Testing Equipment`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>

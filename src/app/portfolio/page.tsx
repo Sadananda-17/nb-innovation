@@ -1,15 +1,25 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { ArrowRight } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata = {
-  title: "Our Work & Portfolio",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Food R&D Portfolio & White-Label Brand Case Studies",
   description:
-    "Explore food product development pathways and illustrative brand case studies by NB INNOVATION.",
-};
+    "Explore commercial food R&D pathways, extruded snacks, RTD protein juices, millet mixes, and retail brand launches developed by NB INNOVATION (FoodLabX) in Karnataka & India.",
+  path: "/portfolio",
+  keywords: [
+    "food R&D portfolio India",
+    "food brand case studies Karnataka",
+    "extruded snack product development showcase",
+    "RTD beverage R&D case study",
+  ],
+});
 
 export default async function PortfolioPage() {
   const projects = await prisma.portfolioProject.findMany({
@@ -19,6 +29,12 @@ export default async function PortfolioPage() {
 
   return (
     <div className="bg-[#090B0D] py-16 sm:py-24">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Portfolio", path: "/portfolio" },
+        ])}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         <div className="max-w-3xl space-y-4">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">
@@ -51,7 +67,9 @@ export default async function PortfolioPage() {
                 <div className="aspect-[4/3] w-full overflow-hidden bg-zinc-900 relative">
                   <img
                     src={p.imageUrl}
-                    alt={p.title}
+                    alt={`${p.title} — ${p.category} Food R&D by NB INNOVATION`}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                   {p.isIllustrative && (

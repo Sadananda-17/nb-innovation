@@ -1,6 +1,13 @@
 import React from "react";
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = buildPageMetadata({
+  title: "Privacy Policy",
+  description:
+    "How NB INNOVATION (FoodLabX) protects the confidentiality of your food product ideas, formulations, and contact details.",
+  path: "/legal/privacy",
+});
 
 export default function PrivacyPage() {
   return (

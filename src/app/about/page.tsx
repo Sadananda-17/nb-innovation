@@ -1,17 +1,35 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { FounderSection } from "@/components/FounderSection";
+import { JsonLd } from "@/components/JsonLd";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { CheckCircle2, Compass, Target, Sparkles, ArrowRight } from "lucide-react";
 
-export const metadata = {
-  title: "About Us & Founder",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Us — Food Tech, R&D & White-Label Consultancy in Karnataka",
   description:
-    "Learn about NB INNOVATION, our vision to bring food innovation under one roof, and Founder Nandan Bandal.",
-};
+    "Meet Founder Nandan Bandal and NB INNOVATION (FoodLabX) in Karnataka, India—helping food startups & brands with food R&D, white-label manufacturing, FSSAI labelling & packaging.",
+  path: "/about",
+  keywords: [
+    "About NB INNOVATION",
+    "Nandan Bandal FoodLabX",
+    "food tech consultancy Karnataka",
+    "white label food partner India",
+    "food R&D studio Bengaluru",
+  ],
+  image: "/images/founder/nandan-bandal.jpg",
+});
 
 export default function AboutPage() {
   return (
     <div className="bg-[#090B0D]">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About NB INNOVATION", path: "/about" },
+        ])}
+      />
       {/* Header */}
       <section className="py-20 sm:py-24 border-b border-zinc-800/80 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.12),transparent_60%)]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-5">

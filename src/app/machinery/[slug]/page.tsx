@@ -1,10 +1,61 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildServiceJsonLd,
+} from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  try {
+    const machinery = await prisma.machinery.findMany({
+      where: { published: true },
+      select: { slug: true },
+    });
+    return machinery.map((m) => ({ slug: m.slug }));
+  } catch {
+    return [];
+  }
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const machine = await prisma.machinery.findUnique({ where: { slug } });
+  if (!machine || !machine.published) {
+    return { title: "Machinery Not Found" };
+  }
+
+  const title = `${machine.name} — Food Machinery Guidance in India`;
+  const description = `${machine.purpose} Supported food categories: ${machine.supportedCategories}. Commercial food production machinery selection and plant setup by NB INNOVATION (FoodLabX).`;
+  const path = `/machinery/${machine.slug}`;
+
+  return buildPageMetadata({
+    title,
+    description,
+    path,
+    image: machine.imageUrl || undefined,
+    keywords: [
+      machine.name,
+      `${machine.name} Karnataka`,
+      `${machine.name} food manufacturing India`,
+      "food processing machinery consultancy Karnataka",
+      "food production manufacturers Karnataka",
+      "NB INNOVATION",
+      "FoodLabX",
+    ],
+  });
+}
 
 export default async function MachineryDetailPage({
   params,
@@ -15,8 +66,25 @@ export default async function MachineryDetailPage({
   const machine = await prisma.machinery.findUnique({ where: { slug } });
   if (!machine || !machine.published) notFound();
 
+  const machinePath = `/machinery/${machine.slug}`;
+
   return (
     <div className="bg-[#090B0D] py-16 sm:py-24">
+      <JsonLd
+        data={buildServiceJsonLd({
+          name: `${machine.name} Consultation & Food Plant Setup`,
+          description: machine.purpose,
+          path: machinePath,
+          serviceType: "Food Processing Machinery Consultancy",
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Food Processing Machinery", path: "/machinery" },
+          { name: machine.name, path: machinePath },
+        ])}
+      />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
         <Link
           href="/machinery"
@@ -31,7 +99,8 @@ export default async function MachineryDetailPage({
             <div className="aspect-[4/3] w-full rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900">
               <img
                 src={machine.imageUrl}
-                alt={machine.name}
+                alt={`${machine.name} — ${machine.supportedCategories} Food Processing Machinery`}
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>

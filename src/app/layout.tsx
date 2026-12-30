@@ -11,6 +11,12 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatbotWidget } from "@/components/ChatbotWidget";
 import { Preloader } from "@/components/Preloader";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  SITE_URL,
+  CORE_SEO_KEYWORDS,
+  buildOrganizationJsonLd,
+} from "@/lib/seo";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -36,26 +42,60 @@ const kannada = Noto_Sans_Kannada({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "NB INNOVATION | Food Technology, R&D, FSSAI & Brand Studio",
-    template: "%s | NB INNOVATION",
+    default:
+      "NB INNOVATION (FoodLabX) | Food R&D, White Label, FSSAI Labelling & Manufacturing",
+    template: "%s | NB INNOVATION (FoodLabX)",
   },
   description:
-    "Where Food Ideas Become Future Brands. End-to-end food product R&D, recipe formulation, testing support, FSSAI labelling, machinery guidance, and packaging design by Nandan.",
-  keywords: [
-    "NB INNOVATION",
-    "Food Product Development",
-    "Food Technology Consultancy",
-    "Recipe Formulation",
-    "FSSAI Labelling Support",
-    "Food Packaging Design",
-    "Nandan",
-  ],
+    "Food product R&D, white-label & private-label manufacturing, FSSAI food labelling, fruit juices, kurkure snacks, frozen foods, millet mixes, testing & packaging in Karnataka, India.",
+  keywords: CORE_SEO_KEYWORDS,
+  authors: [{ name: "Nandan Bandal — NB INNOVATION", url: SITE_URL }],
+  creator: "NB INNOVATION",
+  publisher: "NB INNOVATION",
+  category: "Food Technology & Manufacturing Consultancy",
+  alternates: {
+    canonical: "/",
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/logo.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/logo.svg" }],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  manifest: "/manifest.webmanifest",
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+  },
   openGraph: {
-    title: "NB INNOVATION — From Food Idea to Market-Ready Brand",
+    title:
+      "NB INNOVATION (FoodLabX) — Food R&D, White Label, FSSAI Labelling & Manufacturing",
     description:
-      "Complete food innovation ecosystem: R&D, formulation, testing equipment, machinery guidance, FSSAI compliance, and branding.",
+      "End-to-end food technology consultancy in Karnataka & India: Food R&D, recipe formulation, white-label manufacturing, FSSAI labelling, juices, kurkure snacks, frozen foods & packaging.",
+    url: SITE_URL,
+    siteName: "NB INNOVATION (FoodLabX)",
+    locale: "en_IN",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "NB INNOVATION (FoodLabX) — Food R&D, White Label & FSSAI Labelling in India",
+    description:
+      "From food idea to retail brand: Food R&D, white-label manufacturing, FSSAI labelling, juices, kurkure snacks, frozen items & machinery setup.",
   },
 };
 
@@ -66,10 +106,11 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${jakarta.variable} ${inter.variable} ${devanagari.variable} ${kannada.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-zinc-900">
+        <JsonLd data={buildOrganizationJsonLd()} />
         <LanguageProvider>
           <Preloader />
           <Navbar />

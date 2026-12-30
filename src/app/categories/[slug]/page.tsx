@@ -1,10 +1,75 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildServiceJsonLd,
+} from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  try {
+    const categories = await prisma.productCategory.findMany({
+      where: { published: true },
+      select: { slug: true },
+    });
+    return categories.map((c) => ({ slug: c.slug }));
+  } catch {
+    return [];
+  }
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const category = await prisma.productCategory.findUnique({
+    where: { slug },
+    include: {
+      products: {
+        where: { published: true },
+        select: { name: true },
+      },
+    },
+  });
+  if (!category || !category.published) {
+    return { title: "Category Not Found" };
+  }
+
+  const productNames = category.products.map((p) => p.name);
+  const productSnippet =
+    productNames.length > 0 ? ` Includes ${productNames.join(", ")}.` : "";
+  const title = `${category.name} R&D, White Label & Manufacturing in India`;
+  const description = `${category.description}${productSnippet} Custom recipe formulation, white-label support, FSSAI labelling & production setup by NB INNOVATION (FoodLabX).`;
+  const path = `/categories/${category.slug}`;
+
+  return buildPageMetadata({
+    title,
+    description,
+    path,
+    image: category.imageUrl || undefined,
+    keywords: [
+      category.name,
+      `${category.name} R&D India`,
+      `${category.name} manufacturers Karnataka`,
+      `white label ${category.name.toLowerCase()} India`,
+      `private label ${category.name.toLowerCase()} India`,
+      `${category.name} FSSAI labelling`,
+      ...productNames,
+      ...productNames.map((n) => `${n} formulation India`),
+      "NB INNOVATION",
+      "FoodLabX",
+    ],
+  });
+}
 
 export default async function CategoryDetailPage({
   params,
@@ -32,8 +97,25 @@ export default async function CategoryDetailPage({
     relatedServices = [];
   }
 
+  const catPath = `/categories/${category.slug}`;
+
   return (
     <div className="bg-[#090B0D] py-16 sm:py-24">
+      <JsonLd
+        data={buildServiceJsonLd({
+          name: `${category.name} Product Development & Manufacturing Consultancy`,
+          description: category.description,
+          path: catPath,
+          serviceType: `${category.name} Food R&D`,
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Food Categories", path: "/categories" },
+          { name: category.name, path: catPath },
+        ])}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         <Link
           href="/categories"
@@ -86,7 +168,8 @@ export default async function CategoryDetailPage({
             <div className="aspect-[4/3] w-full rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900">
               <img
                 src={category.imageUrl}
-                alt={category.name}
+                alt={`${category.name} — Food R&D & White-Label Manufacturing in Karnataka, India`}
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -107,7 +190,9 @@ export default async function CategoryDetailPage({
                 <div className="aspect-[4/3] w-full overflow-hidden bg-zinc-900">
                   <img
                     src={prod.imageUrl}
-                    alt={prod.name}
+                    alt={`${prod.name} — ${category.name} Formulation & Manufacturing by NB INNOVATION`}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>

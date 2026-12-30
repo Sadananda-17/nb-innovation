@@ -167,11 +167,11 @@ async function main() {
     },
     {
       slug: "manufacturing-consultation",
-      title: "Manufacturing Consultation",
+      title: "Manufacturing & White-Label Consultation",
       shortDesc:
-        "Practical guidance on contract manufacturing, pilot production, plant layout, and scale-up readiness.",
+        "Practical guidance on white-label & private-label contract manufacturing, co-packers, pilot production, plant layout, and scale-up readiness.",
       fullDesc:
-        "Transitioning from lab samples to commercial batches requires process alignment. We guide you on co-packer selection, batch sizing, hygiene workflows, and production readiness.",
+        "Transitioning from lab samples to commercial batches or launching a white-label / private-label food brand requires process alignment. We guide you on contract manufacturing, co-packer selection, batch sizing, hygiene workflows, and plant readiness for snacks, kurkure, juices, frozen foods, spices, and functional foods.",
       importance:
         "Bridges the dangerous gap between a successful lab sample and a 500 kg commercial run.",
       whoNeeds:
@@ -249,9 +249,9 @@ async function main() {
       slug: "food-labelling-support",
       title: "Food Labelling & FSSAI Support",
       shortDesc:
-        "Guidance on FSSAI registration readiness, ingredient lists, allergen declarations, and nutrition panels.",
+        "Guidance on FSSAI registration readiness, white-label & private-label artwork compliance, ingredient lists, allergen declarations, and nutrition panels.",
       fullDesc:
-        "We help structure compliant front-of-pack and back-of-pack labels—including ingredient ordering, allergen warnings, veg/non-veg symbols, batch/date coding, and FSSAI license display.",
+        "We help structure compliant front-of-pack and back-of-pack labels—including ingredient ordering, allergen warnings, veg/non-veg symbols, batch/date coding, white-label marketer/manufacturer declarations, and FSSAI license display.",
       importance:
         "Non-compliant labels risk fines, marketplace rejection, and consumer distrust.",
       whoNeeds:

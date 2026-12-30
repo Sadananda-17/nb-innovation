@@ -1,6 +1,13 @@
 import React from "react";
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Cookie Policy" };
+export const metadata: Metadata = buildPageMetadata({
+  title: "Cookie Policy",
+  description:
+    "Cookie and session storage policy for NB INNOVATION (FoodLabX) website and client portal.",
+  path: "/legal/cookies",
+});
 
 export default function CookiesPage() {
   return (

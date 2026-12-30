@@ -11,11 +11,15 @@ export function Footer() {
           <BrandLogo dark />
           <p className="text-sm leading-relaxed text-zinc-400">
             Where Food Ideas Become Future Brands. Complete food product R&amp;D,
-            formulation, testing support, FSSAI labelling, machinery guidance,
-            and brand packaging under one roof.
+            white-label &amp; private-label manufacturing support, recipe
+            formulation, FSSAI labelling, testing, machinery guidance, and
+            packaging for juices, kurkure snacks, frozen foods, millet mixes,
+            spices &amp; more.
           </p>
           <p className="text-xs text-zinc-500">
-            Founded by <span className="text-zinc-200 font-medium">Nandan</span>
+            Founded by <span className="text-zinc-200 font-medium">Nandan Bandal</span>{" "}
+            &bull; Serving Karnataka (Bengaluru, Mysuru, Hubballi-Dharwad,
+            Belagavi, Mangaluru) &amp; Pan-India
           </p>
         </div>
 
@@ -41,8 +45,8 @@ export function Footer() {
             <li><Link href="/about" className="hover:text-emerald-400 transition-colors">About &amp; Founder</Link></li>
             <li><Link href="/portfolio" className="hover:text-emerald-400 transition-colors">Our Work &amp; Portfolio</Link></li>
             <li><Link href="/gallery" className="hover:text-emerald-400 transition-colors">Curated Gallery</Link></li>
-            <li><Link href="/dashboard" className="hover:text-emerald-400 transition-colors">Client Dashboard</Link></li>
-            <li><Link href="/admin" className="hover:text-emerald-400 transition-colors">Admin Portal</Link></li>
+            <li><Link href="/dashboard" rel="nofollow" className="hover:text-emerald-400 transition-colors">Client Dashboard</Link></li>
+            <li><Link href="/admin" rel="nofollow" className="hover:text-emerald-400 transition-colors">Admin Portal</Link></li>
             <li><Link href="/contact" className="hover:text-emerald-400 transition-colors">Free Consultation</Link></li>
           </ul>
         </div>

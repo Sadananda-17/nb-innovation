@@ -1,16 +1,32 @@
 import React from "react";
+import type { Metadata } from "next";
 import { JourneyInteractive } from "@/components/JourneyInteractive";
 import { JOURNEY_STAGES } from "@/lib/journey-data";
+import { JsonLd } from "@/components/JsonLd";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "11-Stage Idea-to-Market Journey",
+export const metadata: Metadata = buildPageMetadata({
+  title: "11-Stage Food Idea-to-Market & White-Label Launch Journey",
   description:
-    "Follow the 11 structured stages NB INNOVATION uses to transform a raw food idea into a compliant, packaged, market-ready brand.",
-};
+    "Follow NB INNOVATION (FoodLabX)'s 11-stage roadmap from food idea and R&D to white-label manufacturing, FSSAI labelling, packaging, and retail launch in Karnataka & India.",
+  path: "/journey",
+  keywords: [
+    "food product launch roadmap India",
+    "food idea to market Karnataka",
+    "white label food brand launch stages",
+    "food R&D to manufacturing process India",
+  ],
+});
 
 export default function JourneyPage() {
   return (
     <div className="bg-[#090B0D] py-16 sm:py-24">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "11-Stage Journey", path: "/journey" },
+        ])}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-14">
         <div className="max-w-3xl space-y-4">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">

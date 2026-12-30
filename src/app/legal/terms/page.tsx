@@ -1,6 +1,13 @@
 import React from "react";
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Terms & Conditions" };
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms & Conditions",
+  description:
+    "Terms of use and advisory scope for NB INNOVATION (FoodLabX) food R&D, white-label, and FSSAI consultancy services.",
+  path: "/legal/terms",
+});
 
 export default function TermsPage() {
   return (

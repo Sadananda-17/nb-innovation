@@ -39,9 +39,14 @@ const FSSAI_PILLARS = [
   },
 ];
 
-export function FssaiAnimatedSection() {
+export function FssaiAnimatedSection({
+  headingAs = "h2",
+}: {
+  headingAs?: "h1" | "h2";
+} = {}) {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
+  const HeadingTag = headingAs;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -87,9 +92,9 @@ export function FssaiAnimatedSection() {
               <span>{t.sections.fssaiBadge}</span>
             </div>
 
-            <h2 className="fssai-reveal text-3xl sm:text-5xl font-extrabold text-zinc-950 leading-tight">
+            <HeadingTag className="fssai-reveal text-3xl sm:text-5xl font-extrabold text-zinc-950 leading-tight">
               {t.sections.fssaiTitle}
-            </h2>
+            </HeadingTag>
 
             <div className="fssai-progress-line h-1 w-32 bg-gradient-to-r from-amber-500 to-emerald-600 rounded-full" />
 
@@ -140,7 +145,9 @@ export function FssaiAnimatedSection() {
               <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-zinc-100">
                 <img
                   src="/images/fssai/1.jpeg"
-                  alt="FSSAI Food Safety and Compliance Guidance"
+                  alt="FSSAI Food Safety, White-Label Labelling and Compliance Guidance"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>
