@@ -1,0 +1,18 @@
+{
+  "name": "NB INNOVATION (FoodLabX) — Food R&D, White Label, FSSAI Labelling & Manufacturing",
+  "short_name": "FoodLabX",
+  "description": "End-to-end Food Product R&D, White-Label & Private-Label Manufacturing Support, FSSAI Food Labelling, Juice, Kurkure Snacks, Frozen Foods, Spices & Packaging Consultancy in Karnataka, India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090B0D",
+  "theme_color": "#10B981",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
