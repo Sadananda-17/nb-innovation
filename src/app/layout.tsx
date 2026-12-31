@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import {
   Plus_Jakarta_Sans,
   Inter,
@@ -99,6 +100,9 @@ export const metadata: Metadata = {
   },
 };
 
+const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-NJQPFEGK2H";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -110,6 +114,18 @@ export default function RootLayout({
       className={`${jakarta.variable} ${inter.variable} ${devanagari.variable} ${kannada.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-zinc-900">
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}');
+          `}
+        </Script>
         <JsonLd data={buildOrganizationJsonLd()} />
         <LanguageProvider>
           <Preloader />

@@ -190,6 +190,24 @@ export default async function HomePage() {
                 >
                   Food Testing &amp; Shelf-Life Lab
                 </Link>
+                <Link
+                  href="/guides/fssai-food-labelling-guide-india"
+                  className="px-3.5 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+                >
+                  India Food Brand Labelling Guide
+                </Link>
+                <Link
+                  href="/guides/white-label-food-brand-india"
+                  className="px-3.5 py-1.5 rounded-full border border-zinc-800 bg-[#111418] hover:border-emerald-500/60 text-xs font-medium text-zinc-300 hover:text-emerald-300 transition-colors"
+                >
+                  Start a White-Label Food Brand in India
+                </Link>
+                <Link
+                  href="/guides/food-rd-and-shelf-life-india"
+                  className="px-3.5 py-1.5 rounded-full border border-zinc-800 bg-[#111418] hover:border-emerald-500/60 text-xs font-medium text-zinc-300 hover:text-emerald-300 transition-colors"
+                >
+                  Food R&amp;D &amp; Shelf-Life Guide
+                </Link>
               </div>
             </div>
           )}

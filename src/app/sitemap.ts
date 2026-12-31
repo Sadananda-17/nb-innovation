@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { SITE_URL } from "@/lib/seo";
+import { SEO_GUIDES } from "@/lib/guides-data";
 
 export const revalidate = 3600;
 
@@ -20,6 +21,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     { path: "/services", priority: 0.95, changeFrequency: "weekly" },
     { path: "/fssai", priority: 0.95, changeFrequency: "weekly" },
+    { path: "/guides", priority: 0.9, changeFrequency: "weekly" },
+    ...SEO_GUIDES.map((g) => ({
+      path: `/guides/${g.slug}`,
+      priority: 0.9,
+      changeFrequency: "weekly" as const,
+    })),
     { path: "/machinery", priority: 0.9, changeFrequency: "weekly" },
     { path: "/categories", priority: 0.9, changeFrequency: "weekly" },
     { path: "/testing-equipment", priority: 0.9, changeFrequency: "weekly" },

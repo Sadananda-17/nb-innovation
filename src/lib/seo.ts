@@ -59,6 +59,9 @@ export const CORE_SEO_KEYWORDS = [
   "food processing plant setup Bengaluru",
 
   // FSSAI, Food Labelling & Packaging
+  "best food brand labelling in India",
+  "best food labelling company in India",
+  "food brand labelling consultant India",
   "food labeling in Karnataka",
   "food labelling consultant Karnataka",
   "FSSAI food labeling services India",
@@ -500,5 +503,41 @@ export function buildItemListJsonLd(options: {
       url: absoluteUrl(item.path),
       ...(item.description ? { description: item.description } : {}),
     })),
+  };
+}
+
+export function buildArticleJsonLd(article: {
+  headline: string;
+  description: string;
+  path: string;
+  datePublished: string;
+  dateModified: string;
+  keywords?: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.headline,
+    description: article.description,
+    url: absoluteUrl(article.path),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": absoluteUrl(article.path),
+    },
+    image: `${SITE_URL}/opengraph-image`,
+    datePublished: article.datePublished,
+    dateModified: article.dateModified,
+    inLanguage: "en-IN",
+    author: {
+      "@type": "Person",
+      name: "Nandan Bandal",
+      url: `${SITE_URL}/about`,
+    },
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    ...(article.keywords && article.keywords.length > 0
+      ? { keywords: article.keywords.join(", ") }
+      : {}),
   };
 }

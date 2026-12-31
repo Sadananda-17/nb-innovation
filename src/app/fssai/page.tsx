@@ -32,18 +32,21 @@ const FSSAI_FAQS = [
 ];
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "FSSAI Food Labelling & White-Label Compliance in Karnataka",
+  title: "Food Brand Labelling & FSSAI Packaging Compliance in India & Karnataka",
   description:
-    "Expert FSSAI food labelling, nutrition facts panels, white-label & private-label packaging compliance, allergen declarations, and FSSAI registration support in Karnataka & India.",
+    "Trusted food brand labelling, FSSAI packaging compliance, nutrition facts tables, allergen declarations & white-label artwork review across India and Karnataka (Bengaluru, Mysuru, Hubballi, Belagavi, Mangaluru).",
   path: "/fssai",
   keywords: [
+    "best food brand labelling in India",
+    "best food labelling company in India",
+    "food brand labelling consultant India",
     "food labeling in Karnataka",
     "FSSAI food labelling consultant Karnataka",
     "FSSAI compliance Bengaluru",
     "white label food packaging compliance India",
     "private label FSSAI labelling India",
     "nutritional facts label FSSAI India",
-    "FSSAI registration support Karnataka",
+    "FSSAI registration support India",
     "NB INNOVATION FSSAI",
     "FoodLabX",
   ],
@@ -55,11 +58,11 @@ export default function FssaiPage() {
     <div className="bg-[#090B0D]">
       <JsonLd
         data={buildServiceJsonLd({
-          name: "FSSAI Food Labelling & Regulatory Compliance Support in Karnataka, India",
+          name: "Food Brand Labelling & FSSAI Packaging Compliance Support in India & Karnataka",
           description:
-            "End-to-end FSSAI food labelling, nutritional table structuring, ingredient & allergen compliance, and license preparation for food brands in Karnataka and India.",
+            "End-to-end food brand labelling, FSSAI packaging compliance, nutritional facts table structuring, white-label marketer/manufacturer declarations, allergen compliance, and license preparation across India and Karnataka.",
           path: "/fssai",
-          serviceType: "FSSAI Food Labelling & Compliance Consultancy",
+          serviceType: "Food Brand Labelling & FSSAI Compliance Consultancy",
         })}
       />
       <JsonLd data={buildFaqJsonLd(FSSAI_FAQS)} />
@@ -106,12 +109,18 @@ export default function FssaiPage() {
             approvals are issued solely by the Food Safety and Standards
             Authority of India (FSSAI) upon formal application and verification.
           </p>
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap gap-3">
             <Link
               href="/contact?service=food-labelling-support"
               className="inline-flex items-center px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition-colors"
             >
               Get FSSAI Food Labelling Support
+            </Link>
+            <Link
+              href="/guides/fssai-food-labelling-guide-india"
+              className="inline-flex items-center px-5 py-2.5 rounded-xl border border-zinc-700 hover:border-emerald-500 text-zinc-200 font-semibold text-sm transition-colors"
+            >
+              Read Complete India FSSAI Labelling Guide
             </Link>
           </div>
         </div>

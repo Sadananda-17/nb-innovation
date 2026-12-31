@@ -33,6 +33,7 @@ export function Footer() {
             <li><Link href="/categories" className="hover:text-emerald-400 transition-colors">10 Food Categories</Link></li>
             <li><Link href="/journey" className="hover:text-emerald-400 transition-colors">11-Stage Idea-to-Market</Link></li>
             <li><Link href="/fssai" className="hover:text-emerald-400 transition-colors">FSSAI Compliance Guide</Link></li>
+            <li><Link href="/guides" className="hover:text-emerald-400 transition-colors">Food Brand &amp; R&amp;D Guides</Link></li>
             <li><Link href="/testing-equipment" className="hover:text-emerald-400 transition-colors">Testing Equipment Lab</Link></li>
             <li><Link href="/machinery" className="hover:text-emerald-400 transition-colors">Food Processing Machinery</Link></li>
           </ul>
