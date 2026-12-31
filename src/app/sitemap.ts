@@ -13,6 +13,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   }> = [
     { path: "", priority: 1.0, changeFrequency: "daily" },
+    {
+      path: "/white-label-food-manufacturing",
+      priority: 0.95,
+      changeFrequency: "weekly",
+    },
     { path: "/services", priority: 0.95, changeFrequency: "weekly" },
     { path: "/fssai", priority: 0.95, changeFrequency: "weekly" },
     { path: "/machinery", priority: 0.9, changeFrequency: "weekly" },

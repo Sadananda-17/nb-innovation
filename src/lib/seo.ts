@@ -341,8 +341,8 @@ export function buildOrganizationJsonLd() {
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "White-Label, Private-Label & Contract Food Manufacturing Consultation",
-                url: `${SITE_URL}/services/manufacturing-consultation`,
+                name: "White-Label, Private-Label & Contract Food Manufacturing Consultancy in Karnataka",
+                url: `${SITE_URL}/white-label-food-manufacturing`,
               },
             },
             {

@@ -29,6 +29,7 @@ export function Footer() {
           </h3>
           <ul className="space-y-2.5 text-sm">
             <li><Link href="/services" className="hover:text-emerald-400 transition-colors">15 Innovation Services</Link></li>
+            <li><Link href="/white-label-food-manufacturing" className="hover:text-emerald-400 transition-colors">White-Label Food Manufacturing</Link></li>
             <li><Link href="/categories" className="hover:text-emerald-400 transition-colors">10 Food Categories</Link></li>
             <li><Link href="/journey" className="hover:text-emerald-400 transition-colors">11-Stage Idea-to-Market</Link></li>
             <li><Link href="/fssai" className="hover:text-emerald-400 transition-colors">FSSAI Compliance Guide</Link></li>

@@ -167,6 +167,12 @@ export default async function HomePage() {
                   </Link>
                 ))}
                 <Link
+                  href="/white-label-food-manufacturing"
+                  className="px-3.5 py-1.5 rounded-full border border-emerald-500/50 bg-emerald-500/15 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition-colors"
+                >
+                  White-Label &amp; Private-Label Food Manufacturing
+                </Link>
+                <Link
                   href="/fssai"
                   className="px-3.5 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors"
                 >
