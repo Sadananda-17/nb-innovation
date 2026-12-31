@@ -5,6 +5,12 @@ export interface GuideSection {
   bullets?: string[];
 }
 
+export interface GuideTable {
+  caption: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface GuideItem {
   slug: string;
   badge: string;
@@ -15,7 +21,11 @@ export interface GuideItem {
   publishedAt: string;
   updatedAt: string;
   readingTime: string;
+  heroImage: string;
+  heroImageAlt: string;
+  quickAnswer: string;
   heroSubtitle: string;
+  table?: GuideTable;
   sections: GuideSection[];
   faqs: Array<{ question: string; answer: string }>;
   ctaTitle: string;
@@ -47,8 +57,44 @@ export const SEO_GUIDES: GuideItem[] = [
     publishedAt: "2026-12-31",
     updatedAt: "2026-12-31",
     readingTime: "6 min read",
+    heroImage: "/images/fssai/1.jpeg",
+    heroImageAlt:
+      "FSSAI Food Brand Labelling and Nutrition Panel Compliance in India — NB INNOVATION (FoodLabX)",
+    quickAnswer:
+      "In India, every packaged food brand must follow FSSAI (Labelling and Display) Regulations: product name, descending-order ingredients, per-100g nutrition facts table, veg/non-veg mark, allergens, 14-digit FSSAI license number, net quantity, batch/expiry dates, and both Marketed-By and Manufactured-By details for white-label brands.",
     heroSubtitle:
       "Everything Indian FMCG startups, D2C food brands, white-label marketers, and manufacturers need to get right on front-of-pack and back-of-pack labels before printing packaging or listing on Amazon, Blinkit, Zepto, and retail shelves.",
+    table: {
+      caption: "FSSAI Food Brand Labelling Quick Reference Table (India)",
+      headers: ["Label Element", "FSSAI Requirement", "Mandatory For"],
+      rows: [
+        [
+          "Nutrition Facts Panel",
+          "Energy, Protein, Carbs, Total & Added Sugars, Fat, Saturated/Trans Fat, Sodium & % RDA per 100g/serve",
+          "All pre-packaged foods & beverages",
+        ],
+        [
+          "Veg / Non-Veg Logo",
+          "Green dot in square (Veg) or brown triangle in square (Non-Veg) on Principal Display Panel",
+          "All packaged food brands in India",
+        ],
+        [
+          "Marketed By & Manufactured By",
+          "Full address + 14-digit FSSAI number for both brand owner and co-packer",
+          "White-label & third-party manufactured foods",
+        ],
+        [
+          "Allergen & Additive Declaration",
+          "Bold allergen statement (milk, nuts, gluten, soy, etc.) + INS codes for additives",
+          "All foods containing allergens or additives",
+        ],
+        [
+          "Date & Storage Marking",
+          "Lot/Batch code, Date of Manufacture, Use-By/Expiry & storage instructions",
+          "Snacks, juices, frozen foods, dairy & RTE",
+        ],
+      ],
+    },
     sections: [
       {
         id: "mandatory-fssai-elements",
@@ -155,8 +201,49 @@ export const SEO_GUIDES: GuideItem[] = [
     publishedAt: "2026-12-31",
     updatedAt: "2026-12-31",
     readingTime: "6 min read",
+    heroImage: "/images/gallery/3.jpeg",
+    heroImageAlt:
+      "White-Label and Private-Label Food Brand Packaging and Manufacturing in India — NB INNOVATION (FoodLabX)",
+    quickAnswer:
+      "White-label food manufacturing in India lets you launch packaged snacks, kurkure, fruit juices, frozen parathas, millet mixes, or spices under your own brand using commercial contract manufacturers, while private-label and custom Food R&D give you exclusive recipes and higher differentiation.",
     heroSubtitle:
       "A practical founder's roadmap to launching high-margin white-label and private-label food products across India without investing heavily in machinery on day one.",
+    table: {
+      caption:
+        "White-Label vs Private-Label vs Custom Food R&D Comparison (India)",
+      headers: [
+        "Factor",
+        "White-Label Food",
+        "Private-Label Food",
+        "Custom Food R&D",
+      ],
+      rows: [
+        [
+          "Recipe / Formula",
+          "Standard manufacturer recipe",
+          "Customized flavour/nutrition",
+          "100% proprietary from scratch",
+        ],
+        [
+          "IP / Formula Ownership",
+          "Manufacturer retains formula",
+          "Shared or contracted",
+          "Your brand owns the formula",
+        ],
+        [
+          "Time to Launch",
+          "Fastest (3–6 weeks)",
+          "Medium (6–10 weeks)",
+          "Structured (8–14 weeks)",
+        ],
+        [
+          "Best Categories",
+          "Spices, millet mixes, snacks, juices",
+          "Kurkure, RTD drinks, frozen foods, cookies",
+          "Functional protein, unique D2C foods",
+        ],
+      ],
+    },
     sections: [
       {
         id: "why-white-label",
@@ -251,8 +338,43 @@ export const SEO_GUIDES: GuideItem[] = [
     publishedAt: "2026-12-31",
     updatedAt: "2026-12-31",
     readingTime: "5 min read",
+    heroImage: "/images/gallery/1.jpeg",
+    heroImageAlt:
+      "Commercial Food Product R&D Lab and Shelf-Life Testing in India — NB INNOVATION (FoodLabX)",
+    quickAnswer:
+      "Commercial food product R&D converts kitchen recipes into standardized, shelf-stable formulations backed by moisture, water activity (Aw), pH, °Brix, proximate nutrition, texture, and packaging barrier testing so products survive distribution across India.",
     heroSubtitle:
       "Why kitchen recipes spoil or separate at factory scale—and how structured food R&D and analytical quality testing protect taste, safety, and repeat sales.",
+    table: {
+      caption: "Core Food Shelf-Life & Quality Testing Parameters in India",
+      headers: ["Parameter", "Lab Instrument", "Why It Matters", "Key Products"],
+      rows: [
+        [
+          "Moisture & Water Activity (Aw)",
+          "Halogen Moisture Analyzer & Hot Air Oven",
+          "Prevents sogginess, mold & spice caking",
+          "Kurkure, chips, cookies, spices, millet mixes",
+        ],
+        [
+          "pH & °Brix",
+          "Digital pH Meter & Brix Refractometer",
+          "Controls safety, tanginess & sweetness balance",
+          "Fruit juices, RTD drinks, ketchup, pickles",
+        ],
+        [
+          "Protein, Fat & Fiber",
+          "Kjeldahl, Soxhlet & Dietary Fiber Analyzer",
+          "Validates FSSAI nutrition panels & claims",
+          "Protein powders, millet mixes, fortified foods",
+        ],
+        [
+          "Texture & Stability",
+          "Texture Analyzer & Centrifuge",
+          "Quantifies crunch & prevents liquid separation",
+          "Extruded snacks, RTD protein shakes, sauces",
+        ],
+      ],
+    },
     sections: [
       {
         id: "kitchen-vs-commercial",

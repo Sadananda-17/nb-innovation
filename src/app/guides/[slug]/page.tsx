@@ -34,6 +34,7 @@ export async function generateMetadata({
     description: guide.metaDescription,
     path: `/guides/${guide.slug}`,
     keywords: guide.keywords,
+    image: guide.heroImage,
   });
 }
 
@@ -58,6 +59,7 @@ export default async function GuideDetailPage({
           datePublished: guide.publishedAt,
           dateModified: guide.updatedAt,
           keywords: guide.keywords,
+          image: guide.heroImage,
         })}
       />
       <JsonLd data={buildFaqJsonLd(guide.faqs)} />
@@ -98,7 +100,72 @@ export default async function GuideDetailPage({
           <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
             {guide.heroSubtitle}
           </p>
+
+          {/* Featured Image (for Google Search Thumbnail & Visual Clarity) */}
+          <div className="aspect-[16/9] w-full rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900">
+            <img
+              src={guide.heroImage}
+              alt={guide.heroImageAlt}
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          {/* Direct Quick Answer Box (Featured Snippet / AI Overview Friendly) */}
+          <div className="p-6 rounded-2xl border border-emerald-500/30 bg-emerald-950/20 space-y-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+              Quick Summary
+            </p>
+            <p className="text-sm sm:text-base text-zinc-200 leading-relaxed">
+              {guide.quickAnswer}
+            </p>
+          </div>
         </div>
+
+        {/* Structured Comparison / Reference Table */}
+        {guide.table && (
+          <section className="space-y-4">
+            <h2 className="text-xl sm:text-2xl font-bold text-white">
+              {guide.table.caption}
+            </h2>
+            <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-[#111418]">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-zinc-800 bg-zinc-900/80">
+                    {guide.table.headers.map((h) => (
+                      <th
+                        key={h}
+                        scope="col"
+                        className="px-4 py-3.5 font-bold text-emerald-300"
+                      >
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-800/80">
+                  {guide.table.rows.map((row) => (
+                    <tr key={row[0]} className="hover:bg-zinc-900/40">
+                      {row.map((cell, idx) => (
+                        <td
+                          key={`${row[0]}-${idx}`}
+                          className={`px-4 py-3.5 align-top leading-relaxed ${
+                            idx === 0
+                              ? "font-semibold text-white"
+                              : "text-zinc-300"
+                          }`}
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
 
         {/* Guide Sections */}
         <div className="space-y-10">

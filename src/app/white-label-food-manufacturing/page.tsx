@@ -119,15 +119,19 @@ const PROCESS_STEPS = [
 ];
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "White-Label & Private-Label Food Manufacturing in Karnataka, India",
+  title: "White Label & Private Label Food Manufacturing in India & Karnataka",
   description:
-    "Launch your own food brand with white-label & private-label food manufacturing consultancy in Karnataka & India: Kurkure & snacks, fruit juices, frozen parathas & meals, millet mixes, protein, spices, FSSAI labelling & packaging.",
+    "White-label, private-label & contract food manufacturing consultancy in India & Karnataka: Kurkure & snacks, fruit juices, frozen parathas & meals, millet mixes, protein, spices, FSSAI labelling & packaging by NB INNOVATION (FoodLabX).",
   path: "/white-label-food-manufacturing",
+  image: "/images/gallery/3.jpeg",
   keywords: [
+    "white label and private label food manufacturing in India",
+    "best white labelling services in India",
     "best white labelling manufacturers in Karnataka",
     "white label food manufacturers in Karnataka",
     "white label food manufacturing India",
-    "private label food manufacturers Karnataka",
+    "private label food manufacturers India",
+    "private label contract food manufacturer India",
     "third party food manufacturing Karnataka",
     "contract food manufacturing consultant Bengaluru",
     "white label snacks and kurkure manufacturer India",
@@ -165,45 +169,174 @@ export default function WhiteLabelFoodManufacturingPage() {
 
       {/* Hero */}
       <section className="py-16 sm:py-24 border-b border-zinc-800/80 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.14),transparent_60%)]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-[0.18em]">
-            <Factory className="w-4 h-4" />
-            <span>Karnataka &amp; Pan-India White-Label Partner</span>
-          </span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-6">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-[0.18em]">
+              <Factory className="w-4 h-4" />
+              <span>India &amp; Karnataka White-Label Partner</span>
+            </span>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight max-w-4xl">
-            White-Label &amp; Private-Label Food Manufacturing Consultancy in
-            Karnataka, India
-          </h1>
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+              White Label &amp; Private Label Food Manufacturing in India &amp;
+              Karnataka
+            </h1>
 
-          <p className="text-base sm:text-lg text-zinc-300 max-w-3xl leading-relaxed">
-            Want to launch your own FMCG or D2C food brand without spending
-            crores setting up a factory first?{" "}
-            <strong className="text-white">NB INNOVATION (FoodLabX)</strong>{" "}
-            guides entrepreneurs, startups, and retailers across{" "}
-            <strong className="text-emerald-300">
-              Bengaluru, Mysuru, Hubballi-Dharwad, Belagavi, Mangaluru,
-              Karnataka &amp; India
-            </strong>{" "}
-            from white-label product R&amp;D and third-party contract
-            manufacturing alignment to FSSAI labelling, shelf-life testing, and
-            retail-ready packaging.
-          </p>
+            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
+              <strong className="text-white">NB INNOVATION (FoodLabX)</strong>{" "}
+              helps food startups, D2C brands, and retailers across{" "}
+              <strong className="text-emerald-300">
+                India and Karnataka (Bengaluru, Mysuru, Hubballi-Dharwad,
+                Belagavi, Mangaluru, Mumbai, Delhi-NCR, Hyderabad, Pune &amp;
+                Chennai)
+              </strong>{" "}
+              launch commercial white-label &amp; private-label food products
+              without building a factory first—covering recipe R&amp;D, contract
+              manufacturing alignment, FSSAI labelling, shelf-life testing, and
+              retail packaging.
+            </p>
 
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Link
-              href="/contact?service=manufacturing-consultation"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition-colors"
-            >
-              <span>Book Free White-Label Consultation</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/categories"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-zinc-700 hover:border-emerald-500 text-white font-semibold text-sm transition-colors"
-            >
-              <span>Explore All 10 Product Categories</span>
-            </Link>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                href="/contact?service=manufacturing-consultation"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition-colors"
+              >
+                <span>Book Free White-Label Consultation</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/guides/white-label-food-brand-india"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-zinc-700 hover:border-emerald-500 text-white font-semibold text-sm transition-colors"
+              >
+                <span>Read Complete India Guide</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="aspect-[4/3] w-full rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl">
+              <img
+                src="/images/gallery/3.jpeg"
+                alt="White Label and Private Label Food Manufacturing and Retail Packaging in India — NB INNOVATION (FoodLabX)"
+                fetchPriority="high"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Overview / Featured Snippet Comparison Table */}
+      <section className="py-14 sm:py-16 border-b border-zinc-800/80 bg-[#0C0F13]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+          <div className="max-w-4xl space-y-2">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">
+              White-Label vs Private-Label vs Custom Food R&amp;D
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+              Difference Between White-Label, Private-Label &amp; Contract Food
+              Manufacturing in India
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              In white-label food manufacturing, your brand puts its own name
+              and FSSAI-compliant packaging on a proven commercial food product
+              for rapid launch. In private-label and custom Food R&amp;D, NB
+              INNOVATION develops or customizes an exclusive formulation tailored
+              to your taste, nutrition, and price targets.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-[#111418]">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-zinc-800 bg-zinc-900/80">
+                  <th scope="col" className="px-4 py-3.5 font-bold text-emerald-300">
+                    Feature
+                  </th>
+                  <th scope="col" className="px-4 py-3.5 font-bold text-emerald-300">
+                    White-Label Manufacturing
+                  </th>
+                  <th scope="col" className="px-4 py-3.5 font-bold text-emerald-300">
+                    Private-Label Manufacturing
+                  </th>
+                  <th scope="col" className="px-4 py-3.5 font-bold text-emerald-300">
+                    Custom Food R&amp;D + Co-Packing
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-800/80">
+                <tr>
+                  <td className="px-4 py-3.5 font-semibold text-white">
+                    Recipe / Formulation
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    Ready, market-tested formula
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    Modified flavour, spice, or nutrition
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    100% original commercial R&amp;D
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3.5 font-semibold text-white">
+                    IP / Formula Ownership
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    Manufacturer retains formula
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    Contractually restricted to your brand
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    Brand owns full recipe dossier &amp; SOP
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3.5 font-semibold text-white">
+                    Launch Timeline
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    Fastest (3–6 weeks)
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    Moderate (6–10 weeks)
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    Structured (8–14 weeks with trials)
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3.5 font-semibold text-white">
+                    FSSAI Labelling
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    Marketed By + Manufactured By FSSAI
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    Marketed By + Manufactured By FSSAI
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    Custom nutrition &amp; health claims
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3.5 font-semibold text-white">
+                    Best Products
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    Spices, millet mixes, chips, pickles
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    Kurkure, fruit juices, frozen parathas, cookies
+                  </td>
+                  <td className="px-4 py-3.5 text-zinc-300">
+                    Protein drinks, functional &amp; clean-label D2C
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

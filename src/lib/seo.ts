@@ -513,6 +513,7 @@ export function buildArticleJsonLd(article: {
   datePublished: string;
   dateModified: string;
   keywords?: string[];
+  image?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -524,7 +525,9 @@ export function buildArticleJsonLd(article: {
       "@type": "WebPage",
       "@id": absoluteUrl(article.path),
     },
-    image: `${SITE_URL}/opengraph-image`,
+    image: article.image
+      ? absoluteUrl(article.image)
+      : `${SITE_URL}/opengraph-image`,
     datePublished: article.datePublished,
     dateModified: article.dateModified,
     inLanguage: "en-IN",
